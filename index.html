@@ -451,87 +451,310 @@ const DEFAULT_CAT_COLOR = { bg: T.textFaint + "20", text: T.textMid, label: "Otr
 // EJERCICIOS — BIBLIOTECA COMPLETA
 // ============================================
 const EXERCISES = [
-  { id: "w1", name: "Rotaciones de cuello", category: "WARM", muscle: "Cuello", sets: "1", reps: "15-20s", description: "Movimientos lentos y controlados en ambos sentidos." },
-  { id: "w2", name: "Círculos de hombros", category: "WARM", muscle: "Hombros", sets: "1", reps: "15-20s", description: "Círculos amplios hacia adelante y hacia atrás." },
-  { id: "w3", name: "Rotaciones de muñeca", category: "WARM", muscle: "Muñecas", sets: "1", reps: "15-20s", description: "Ambos sentidos. Importante antes de barra o flexiones." },
-  { id: "w4", name: "Rotaciones de cadera", category: "WARM", muscle: "Cadera", sets: "1", reps: "15-20s", description: "Círculos amplios con la cadera." },
-  { id: "w5", name: "Rotaciones de tobillo", category: "WARM", muscle: "Tobillos", sets: "1", reps: "15-20s", description: "Previene esguinces." },
-  { id: "w6", name: "Plancha baja", category: "WARM", muscle: "Core", sets: "1", reps: "20s", description: "Activación general de core antes de entrenar." },
-  { id: "w7", name: "Sentadilla profunda isométrica", category: "WARM", muscle: "Piernas / Cadera", sets: "1", reps: "20s", description: "Moviliza caderas y tobillos." },
-  { id: "w8", name: "Inchworm (sin salto)", category: "WARM", muscle: "Full Body", sets: "1", reps: "3 reps", description: "De pie, manos al piso, caminar al frente hasta plancha y volver." },
-  { id: "c1", name: "Dominadas pronadas (Pull-ups)", category: "CAL", muscle: "Espalda / Bíceps", sets: "4", reps: "6-10", description: "Agarre prono, jalar barbilla sobre la barra, bajar controlado." },
-  { id: "c2", name: "Dominadas supinas (Chin-ups)", category: "CAL", muscle: "Bíceps / Espalda", sets: "3", reps: "6-10", description: "Palmas hacia ti. Más énfasis en bíceps." },
-  { id: "c3", name: "Dominadas neutras", category: "CAL", muscle: "Espalda / Bíceps", sets: "3", reps: "6-8", description: "Agarre paralelo. El más amigable para muñecas." },
-  { id: "c4", name: "Dead Hang", category: "CAL", muscle: "Agarre / Hombros", sets: "3", reps: "30-45s", description: "Colgarte con brazos extendidos. Descomprime la columna." },
-  { id: "c5", name: "Active Hang", category: "CAL", muscle: "Escápulas / Agarre", sets: "3", reps: "20-30s", description: "Colgado activando escápulas sin flexionar codos." },
-  { id: "c6", name: "Flexiones clásicas", category: "CAL", muscle: "Pecho / Tríceps / Hombro", sets: "4", reps: "15-20", description: "Manos al ancho de hombros, codos a 45°." },
-  { id: "c7", name: "Flexiones declinadas", category: "CAL", muscle: "Pecho superior / Hombro", sets: "3", reps: "10-15", description: "Pies elevados. Más carga en pecho superior." },
-  { id: "c8", name: "L-Sit en barra o paralelas", category: "CAL", muscle: "Core / Hip Flexors", sets: "3", reps: "15-30s", description: "Suspendido con piernas extendidas al frente formando una L." },
-  { id: "c9", name: "Elevaciones de piernas en barra", category: "CAL", muscle: "Abdomen inferior", sets: "3", reps: "10-15", description: "Subir piernas rectas hasta la horizontal. Controlar la bajada." },
-  { id: "c10", name: "Sentadilla búlgara", category: "CAL", muscle: "Cuádriceps / Glúteos", sets: "3", reps: "10-12/lado", description: "Pie trasero elevado, bajar en lunge profundo." },
-  { id: "c11", name: "Pistol Squat (progresión)", category: "CAL", muscle: "Pierna completa", sets: "3", reps: "5-8/lado", description: "Sentadilla a una pierna. Requiere fuerza, balance y flexibilidad." },
-  { id: "i1", name: "Plancha frontal (Plank)", category: "ISO", muscle: "Core completo", sets: "3", reps: "45-60s", description: "Cuerpo recto como tabla. Apretar abdomen y glúteos." },
-  { id: "i2", name: "Plancha lateral (Side Plank)", category: "ISO", muscle: "Oblicuos", sets: "3", reps: "30-45s/lado", description: "Cuerpo de lado en línea recta." },
-  { id: "i3", name: "Hollow Body Hold", category: "ISO", muscle: "Core anterior", sets: "3", reps: "30-45s", description: "Boca arriba, levantar hombros y piernas. Espalda baja pegada al piso." },
-  { id: "i4", name: "Superman Hold", category: "ISO", muscle: "Cadena posterior", sets: "3", reps: "30-45s", description: "Boca abajo, levantar brazos y piernas. Complemento del Hollow Body." },
-  { id: "i5", name: "Wall Sit", category: "ISO", muscle: "Cuádriceps", sets: "3", reps: "45-60s", description: "Espalda a la pared, muslos paralelos al piso." },
-  { id: "i6", name: "Isométrico de sentadilla baja", category: "ISO", muscle: "Cuádriceps / Movilidad", sets: "3", reps: "30-45s", description: "Sin pared, posición profunda. Fuerza + movilidad." },
-  { id: "i7", name: "Isométrico de lunges", category: "ISO", muscle: "Piernas / Cadera", sets: "3", reps: "30s/lado", description: "Posición de zancada con rodillas a 90°, mantener." },
-  { id: "i8", name: "L-Sit Floor Hold", category: "ISO", muscle: "Core / Hombros", sets: "3", reps: "15-30s", description: "Sentado, levantar cuerpo con piernas extendidas." },
-  { id: "i9", name: "Push-up Hold (abajo)", category: "ISO", muscle: "Pecho / Tríceps / Hombro", sets: "3", reps: "20-30s", description: "Mantener posición más baja de la flexión." },
-  { id: "i10", name: "Puente de glúteos isométrico", category: "ISO", muscle: "Glúteos", sets: "3", reps: "30-45s", description: "Boca arriba, subir cadera y apretar glúteos." },
-  { id: "b1", name: "Face Pulls con banda", category: "BND", muscle: "Deltoides posterior / Rotadores", sets: "3", reps: "12-15", description: "Jalar separando manos y rotando hombros afuera. El mejor preventivo." },
-  { id: "b2", name: "Pull-apart con banda", category: "BND", muscle: "Romboides / Trapecios", sets: "3", reps: "15-20", description: "Brazos al frente, separar manos hasta el pecho." },
-  { id: "b3", name: "Curl de bíceps con banda", category: "BND", muscle: "Bíceps", sets: "3", reps: "12-15", description: "Pisar banda, curl normal. Tensión creciente arriba." },
-  { id: "b4", name: "Extensión de tríceps overhead", category: "BND", muscle: "Tríceps", sets: "3", reps: "12-15", description: "Pisar banda por detrás, extender codos arriba." },
-  { id: "b5", name: "Press de hombro con banda", category: "BND", muscle: "Deltoides anterior", sets: "3", reps: "10-12", description: "Pisar banda, press vertical desde los hombros." },
-  { id: "b6", name: "Lateral Raises con banda", category: "BND", muscle: "Deltoides lateral", sets: "3", reps: "12-15", description: "Pisar banda, elevar brazos a los lados." },
-  { id: "b7", name: "Remo con banda", category: "BND", muscle: "Dorsal / Romboides", sets: "3", reps: "12-15", description: "Sentado, piernas extendidas, jalar hacia el pecho." },
-  { id: "b8", name: "Chest Press con banda", category: "BND", muscle: "Pecho / Tríceps", sets: "3", reps: "12-15", description: "Banda por la espalda, empujar al frente." },
-  { id: "b9", name: "Clamshell con banda", category: "BND", muscle: "Glúteo medio", sets: "3", reps: "15/lado", description: "Acostado de lado, banda en rodillas, abrir como almeja." },
-  { id: "b10", name: "Sentadilla con banda en rodillas", category: "BND", muscle: "Glúteos / Cuádriceps", sets: "3", reps: "12-15", description: "Banda en rodillas, empujar rodillas afuera." },
-  { id: "b11", name: "Woodchop con banda", category: "BND", muscle: "Oblicuos / Core rotacional", sets: "3", reps: "10-12/lado", description: "Movimiento diagonal cruzando el cuerpo." },
-  { id: "t1", name: "TRX Row (Remo)", category: "TRX", muscle: "Espalda / Bíceps", sets: "3", reps: "10-15", description: "Jalar pecho hacia manos. Más horizontal = más difícil." },
-  { id: "t2", name: "TRX Face Pull", category: "TRX", muscle: "Deltoides posterior / Rotadores", sets: "3", reps: "12-15", description: "Jalar hacia la cara separando manos." },
-  { id: "t3", name: "TRX Bicep Curl", category: "TRX", muscle: "Bíceps", sets: "3", reps: "10-12", description: "Palmas arriba, flexionar solo codos hacia la frente." },
-  { id: "t4", name: "TRX Y-Fly", category: "TRX", muscle: "Trapecio inferior / medio", sets: "3", reps: "10-12", description: "Inclinado, abrir brazos en forma de Y." },
-  { id: "t5", name: "TRX Push-up", category: "TRX", muscle: "Pecho / Core", sets: "3", reps: "10-15", description: "Pies en asas, manos en piso, flexiones." },
-  { id: "t6", name: "TRX Chest Press", category: "TRX", muscle: "Pecho / Tríceps", sets: "3", reps: "10-15", description: "De pie, agarrar asas, dejarte caer y empujar." },
-  { id: "t7", name: "TRX Tricep Extension", category: "TRX", muscle: "Tríceps", sets: "3", reps: "10-12", description: "De frente al anclaje, flexionar codos y extender." },
-  { id: "t8", name: "TRX Pike Push-up", category: "TRX", muscle: "Hombros", sets: "3", reps: "8-10", description: "Pies en asas, cadera arriba, press vertical." },
-  { id: "t9", name: "TRX Plank", category: "TRX", muscle: "Core completo", sets: "3", reps: "30-45s", description: "Plancha con pies en asas." },
-  { id: "t10", name: "TRX Mountain Climber (lento)", category: "TRX", muscle: "Abdomen / Hip Flexors", sets: "3", reps: "10/lado", description: "Pies en asas, rodilla al pecho lento." },
-  { id: "t11", name: "TRX Pike", category: "TRX", muscle: "Abdomen inferior / Hombros", sets: "3", reps: "8-12", description: "Desde plancha, cadera arriba con piernas rectas." },
-  { id: "t12", name: "TRX Squat", category: "TRX", muscle: "Cuádriceps / Glúteos", sets: "3", reps: "12-15", description: "Agarrar asas para asistencia, sentadilla profunda." },
-  { id: "t13", name: "TRX Lunge", category: "TRX", muscle: "Cuádriceps / Glúteos / Estabilizadores", sets: "3", reps: "10/lado", description: "Pie trasero en asa, zancada." },
-  { id: "t14", name: "TRX Single Leg Squat", category: "TRX", muscle: "Pierna completa", sets: "3", reps: "8/lado", description: "Pistol squat asistido." },
-  // CARDIO — para sesiones al aire libre
-  { id: "cd1", name: "Trote suave", category: "CARDIO", muscle: "Full Body", sets: "1", reps: "5-10 min", description: "Ritmo conversacional. Ideal para calentar o recuperación activa." },
-  { id: "cd2", name: "Intervalos 30/30", category: "CARDIO", muscle: "Full Body", sets: "6-10", reps: "30s sprint + 30s trote", description: "Sprint 30 segundos, trote suave 30 segundos. Clásico HIIT para aire libre." },
-  { id: "cd3", name: "Intervalos 40/20", category: "CARDIO", muscle: "Full Body", sets: "8", reps: "40s sprint + 20s descanso", description: "Más intenso: 40s de carrera rápida con solo 20s de pausa." },
-  { id: "cd4", name: "Cuestas / Hill Sprints", category: "CARDIO", muscle: "Piernas / Glúteos", sets: "6-8", reps: "15-20s subida + bajar caminando", description: "Buscar una pendiente, subir a sprint, bajar caminando. Potencia pura." },
-  { id: "cd5", name: "Burpees", category: "CARDIO", muscle: "Full Body", sets: "3-5", reps: "10-15", description: "Sentadilla, salto atrás a plancha, flexión, salto adelante, salto arriba. El cardio completo." },
-  { id: "cd6", name: "High Knees (rodillas altas)", category: "CARDIO", muscle: "Core / Cardio", sets: "3-4", reps: "30-45s", description: "Correr en el sitio levantando rodillas al pecho. Ritmo rápido." },
-  { id: "cd7", name: "Mountain Climbers rápidos", category: "CARDIO", muscle: "Core / Cardio", sets: "3-4", reps: "30-45s", description: "En plancha, alternar rodillas al pecho lo más rápido posible." },
-  { id: "cd8", name: "Jumping Jacks", category: "CARDIO", muscle: "Full Body", sets: "3", reps: "45-60s", description: "Saltos abriendo y cerrando brazos y piernas. Clásico calentamiento activo." },
-  { id: "cd9", name: "Salto de cuerda (real o imaginario)", category: "CARDIO", muscle: "Pantorrillas / Cardio", sets: "3-5", reps: "60-90s", description: "Con cuerda o simulando el movimiento. Trabaja coordinación y resistencia." },
-  { id: "cd10", name: "Bear Crawl", category: "CARDIO", muscle: "Full Body / Core", sets: "3", reps: "20-30s", description: "Caminar en cuatro puntos con rodillas levantadas. Coordinación + fuerza." },
-  { id: "cd11", name: "Carrera continua", category: "CARDIO", muscle: "Full Body", sets: "1", reps: "15-30 min", description: "Ritmo sostenido, moderado. Base aeróbica para sesiones largas al aire libre." },
-  { id: "cd12", name: "Fartlek (juego de velocidades)", category: "CARDIO", muscle: "Full Body", sets: "1", reps: "15-25 min", description: "Alternar ritmos libremente: caminar, trotar, sprint, repetir. Sin estructura fija." },
-  { id: "cd13", name: "Skater Jumps", category: "CARDIO", muscle: "Piernas / Glúteos / Balance", sets: "3", reps: "12-15/lado", description: "Saltar lateralmente de una pierna a otra como un patinador. Potencia lateral." },
-  { id: "cd14", name: "Tabata Bodyweight", category: "CARDIO", muscle: "Full Body", sets: "8", reps: "20s trabajo + 10s descanso", description: "4 minutos: 8 rondas de 20s máximo esfuerzo + 10s descanso. Elegir un ejercicio y destruirlo." },
-  { id: "f1", name: "Estiramiento de isquiotibiales", category: "FLEX", muscle: "Isquiotibiales", sets: "1", reps: "20-30s/lado", description: "Pierna en superficie elevada, espalda recta." },
-  { id: "f2", name: "Estiramiento de cuádriceps", category: "FLEX", muscle: "Cuádriceps", sets: "1", reps: "20-30s/lado", description: "Talón hacia glúteo. Rodillas juntas." },
-  { id: "f3", name: "Hip flexor stretch", category: "FLEX", muscle: "Hip Flexors", sets: "1", reps: "20-30s/lado", description: "Lunge bajo con rodilla trasera en piso." },
-  { id: "f4", name: "Pigeon Pose", category: "FLEX", muscle: "Glúteos / Rotadores", sets: "1", reps: "20-30s/lado", description: "Pierna delantera cruzada, trasera extendida." },
-  { id: "f5", name: "Mariposa (Butterfly)", category: "FLEX", muscle: "Aductores", sets: "1", reps: "30s", description: "Sentado, plantas de los pies juntas." },
-  { id: "f6", name: "Deep Squat Hold", category: "FLEX", muscle: "Cadera / Tobillos", sets: "1", reps: "30-45s", description: "Sentadilla profunda, talones en el piso." },
-  { id: "f7", name: "Pecho en marco de puerta", category: "FLEX", muscle: "Pecho / Hombro anterior", sets: "1", reps: "20-30s/lado", description: "Brazo en 90° contra el marco, girar torso." },
-  { id: "f8", name: "Cross-body shoulder stretch", category: "FLEX", muscle: "Deltoides posterior", sets: "1", reps: "15-20s/lado", description: "Brazo cruzado al pecho." },
-  { id: "f9", name: "Downward Dog", category: "FLEX", muscle: "Isquiotibiales / Hombros / Pantorrillas", sets: "1", reps: "20-30s", description: "V invertida, empujar caderas arriba." },
-  { id: "f10", name: "Child's Pose", category: "FLEX", muscle: "Espalda / Hombros", sets: "1", reps: "30s", description: "De rodillas, brazos extendidos al frente." },
-  { id: "f11", name: "Cat-Cow", category: "FLEX", muscle: "Columna", sets: "1", reps: "6-8 reps", description: "Alternar flexión y extensión de la columna." },
-  { id: "f12", name: "Torsión espinal acostado", category: "FLEX", muscle: "Columna / Oblicuos", sets: "1", reps: "20-30s/lado", description: "Rodillas a un lado, hombros pegados al piso." },
+  { id: "w1", name: "Rotaciones de cuello", category: "WARM", muscle: "Cuello", sets: "1", reps: "15-20s", description: "Movimientos lentos y controlados en ambos sentidos.",
+    steps: ["Lleva el oído derecho al hombro derecho suavemente", "Rota lentamente hacia adelante y hacia atrás", "Continúa en círculo completo, ambos sentidos"], cues: ["Nunca forzar, dejar que el peso de la cabeza haga el trabajo"], mistakes: ["Hacer el movimiento demasiado rápido"] },
+  { id: "w2", name: "Círculos de hombros", category: "WARM", muscle: "Hombros", sets: "1", reps: "15-20s", description: "Círculos amplios hacia adelante y hacia atrás.",
+    steps: ["Relajar los brazos al costado", "Elevar los hombros hacia las orejas", "Hacer círculos lentos y amplios hacia adelante, luego hacia atrás"], cues: ["Maximizar el rango: subir, atrás, abajo, adelante"], mistakes: ["Círculos pequeños que no movilizan la articulación"] },
+  { id: "w3", name: "Rotaciones de muñeca", category: "WARM", muscle: "Muñecas", sets: "1", reps: "15-20s", description: "Ambos sentidos. Importante antes de barra o flexiones.",
+    steps: ["Extender un brazo al frente", "Hacer círculos lentos con la mano, ambos sentidos", "Repetir con la otra mano"], cues: ["Mantener el antebrazo quieto, mover solo la muñeca"], mistakes: ["Saltarse este calentamiento antes de flexiones"] },
+  { id: "w4", name: "Rotaciones de cadera", category: "WARM", muscle: "Cadera", sets: "1", reps: "15-20s", description: "Círculos amplios con la cadera.",
+    steps: ["Pies al ancho de hombros, manos en la cadera", "Trazar círculos amplios con la pelvis, ambos sentidos"], cues: ["Imagina que tienes un hula-hoop y lo mantienes girando"], mistakes: ["Mover los hombros en lugar de la cadera"] },
+  { id: "w5", name: "Rotaciones de tobillo", category: "WARM", muscle: "Tobillos", sets: "1", reps: "15-20s", description: "Previene esguinces.",
+    steps: ["Apoyar en una pierna, levantar el pie del piso", "Trazar círculos lentos con el tobillo, ambos sentidos", "Cambiar pie"], cues: ["Mantener el talón apuntando hacia abajo en la parte baja del círculo"], mistakes: ["No hacerlos antes de trabajo de piernas o cardio"] },
+  { id: "w6", name: "Plancha baja", category: "WARM", muscle: "Core", sets: "1", reps: "20s", description: "Activación general de core antes de entrenar.",
+    steps: ["Apoyar antebrazos y puntas de los pies", "Alinear el cuerpo de cabeza a talones", "Activar abdomen y glúteos durante el tiempo"], cues: ["Imagina empujar el suelo con los codos hacia atrás"], mistakes: ["Dejar que la cadera suba o baje"] },
+  { id: "w7", name: "Sentadilla profunda isométrica", category: "WARM", muscle: "Piernas / Cadera", sets: "1", reps: "20s", description: "Moviliza caderas y tobillos.",
+    steps: ["Bajar a sentadilla profunda con talones en el piso", "Mantener espalda recta y rodillas abiertas", "Sostener la posición respirando profundo"], cues: ["Usar los codos para empujar las rodillas afuera desde adentro"], mistakes: ["Levantar los talones del suelo"] },
+  { id: "w8", name: "Inchworm (sin salto)", category: "WARM", muscle: "Full Body", sets: "1", reps: "3 reps", description: "De pie, manos al piso, caminar al frente hasta plancha y volver.",
+    steps: ["De pie, doblar el tronco y llevar las manos al piso", "Caminar con las manos hacia adelante hasta posición de plancha", "Dar 1-2 pasos hacia atrás con las manos y volver de pie"], cues: ["Mantener las piernas lo más rectas posible al bajar"], mistakes: ["Doblar los codos en la posición de plancha"] },
+  { id: "c1", name: "Dominadas pronadas (Pull-ups)", category: "CAL", muscle: "Espalda / Bíceps", sets: "4", reps: "6-10", description: "Agarre prono, jalar barbilla sobre la barra, bajar controlado.",
+    steps: ["Cuelga de la barra con agarre prono al ancho de hombros", "Activa escápulas antes de jalar (hombros lejos de las orejas)", "Jala con la espalda hasta que la barbilla pase la barra", "Baja en 2-3 segundos hasta extensión completa"],
+    cues: ["Imagina llevar los codos hacia tus bolsillos traseros", "Pecho hacia la barra, no barbilla estirada"],
+    mistakes: ["Hacer kipping para subir", "No bajar hasta extensión completa de codos"],
+    regression: "t1", progression: null, videoId: null },
+  { id: "c2", name: "Dominadas supinas (Chin-ups)", category: "CAL", muscle: "Bíceps / Espalda", sets: "3", reps: "6-10", description: "Palmas hacia ti. Más énfasis en bíceps.",
+    steps: ["Agarra la barra con palmas mirando hacia ti", "Activa escápulas, jala llevando el pecho a la barra", "Baja controlado hasta extensión completa"],
+    cues: ["Girar los codos hacia adelante durante la subida", "Mantener el core firme durante todo el movimiento"],
+    mistakes: ["Balancear el cuerpo para subir", "Dejar los codos volar hacia afuera"],
+    regression: "t3", progression: null, videoId: null },
+  { id: "c3", name: "Dominadas neutras", category: "CAL", muscle: "Espalda / Bíceps", sets: "3", reps: "6-8", description: "Agarre paralelo. El más amigable para muñecas.",
+    steps: ["Usar barras paralelas o asas neutras", "Agarre con palmas enfrentadas", "Jalar hasta que los hombros estén a la altura de las manos", "Bajar con control"],
+    cues: ["Es la variante más segura para muñecas y codos", "Ideal para empezar con dominadas"],
+    mistakes: ["No llegar al ROM completo porque \"es más fácil\""],
+    regression: "t1", progression: "c1", videoId: null },
+  { id: "c4", name: "Dead Hang", category: "CAL", muscle: "Agarre / Hombros", sets: "3", reps: "30-45s", description: "Colgarte con brazos extendidos. Descomprime la columna.",
+    steps: ["Cuelga de la barra con brazos completamente extendidos", "Relajar los hombros (permitir que suban hacia las orejas)", "Respirar profundo y mantener"],
+    cues: ["No activar escápulas — este ejercicio es para relajar y soltar", "Es rehabilitación y prevención al mismo tiempo"],
+    mistakes: ["Activar escápulas (eso lo convierte en Active Hang, que es diferente)", "Doblar los codos"],
+    regression: null, progression: "c5", videoId: null },
+  { id: "c5", name: "Active Hang", category: "CAL", muscle: "Escápulas / Agarre", sets: "3", reps: "20-30s", description: "Colgado activando escápulas sin flexionar codos.",
+    steps: ["Cuelga de la barra con brazos extendidos", "Sin doblar los codos, empuja los hombros HACIA ABAJO (deprimir escápulas)", "El cuerpo sube levemente sin flexionar codos", "Mantener esa activación"],
+    cues: ["Imagina que intentas meter los hombros en los bolsillos traseros"],
+    mistakes: ["Doblar los codos (eso ya es una dominada)", "No sentir diferencia con el Dead Hang — si no la sientes, busca un video"],
+    regression: "c4", progression: "c1", videoId: null },
+  { id: "c6", name: "Flexiones clásicas", category: "CAL", muscle: "Pecho / Tríceps / Hombro", sets: "4", reps: "15-20", description: "Manos al ancho de hombros, codos a 45°.",
+    steps: ["Posición de plancha alta, manos al ancho de hombros", "Codos a 45° del torso al bajar (no perpendiculares)", "Bajar hasta que el pecho casi toque el piso", "Empujar hacia arriba hasta extensión completa"],
+    cues: ["El cuerpo entero como una tabla, de cabeza a talones", "Aprieta el core durante todo el movimiento"],
+    mistakes: ["Codos a 90° (estresa el manguito rotador)", "Bajar solo a la mitad"],
+    regression: null, progression: "c7", videoId: null },
+  { id: "c7", name: "Flexiones declinadas", category: "CAL", muscle: "Pecho superior / Hombro", sets: "3", reps: "10-15", description: "Pies elevados. Más carga en pecho superior.",
+    steps: ["Elevar los pies en una silla o banco, ~45-60 cm", "Manos en el piso al ancho de hombros", "Bajar el pecho hacia el piso", "Empujar arriba manteniendo el cuerpo recto"],
+    cues: ["Cuanto más alto estén los pies, más hombros y menos pecho", "Mantener caderas en línea con el cuerpo"],
+    mistakes: ["Dejar caer la cadera", "Elevar los pies demasiado al principio"],
+    regression: "c6", progression: "t5", videoId: null },
+  { id: "c8", name: "L-Sit en barra o paralelas", category: "CAL", muscle: "Core / Hip Flexors", sets: "3", reps: "15-30s", description: "Suspendido con piernas extendidas al frente formando una L.",
+    steps: ["Agarrar paralelas o barra con agarre neutro", "Empujar hacia abajo para elevar el cuerpo (Active Hang)", "Levantar las piernas hasta la horizontal manteniendo rodillas extendidas", "Mantener la posición"],
+    cues: ["Puntas de los pies hacia adelante, no hacia abajo", "El ángulo de 90° es el objetivo, pero 75° ya es bueno"],
+    mistakes: ["Doblar las rodillas (eso es L-Sit asistido, es una regresión válida)", "Dejar caer los hombros"],
+    regression: "i8", progression: null, videoId: null },
+  { id: "c9", name: "Elevaciones de piernas en barra", category: "CAL", muscle: "Abdomen inferior", sets: "3", reps: "10-15", description: "Subir piernas rectas hasta la horizontal. Controlar la bajada.",
+    steps: ["Cuelga de la barra en Dead Hang activo", "Activa el core y sube las piernas rectas hasta la horizontal", "Pausa 1 segundo arriba", "Baja lento en 2-3 segundos"],
+    cues: ["La bajada lenta es donde está el trabajo real", "No usar impulso del balanceo"],
+    mistakes: ["Usar kipping o balanceo para subir", "Bajar rápido (pierde el estímulo excéntrico)"],
+    regression: "i3", progression: "c8", videoId: null },
+  { id: "c10", name: "Sentadilla búlgara", category: "CAL", muscle: "Cuádriceps / Glúteos", sets: "3", reps: "10-12/lado", description: "Pie trasero elevado, bajar en lunge profundo.",
+    steps: ["Pie trasero elevado en banco o silla a ~45 cm", "Dar un gran paso al frente con la pierna de trabajo", "Bajar la rodilla trasera hacia el piso en línea recta", "Empujar con el talón delantero para subir"],
+    cues: ["La rodilla delantera sigue la dirección del pie, no se va adentro", "Tronco ligeramente inclinado hacia adelante está bien"],
+    mistakes: ["Rodilla delantera que colapsa hacia adentro", "Pie delantero demasiado cerca (genera estrés en la rodilla)"],
+    regression: "t13", progression: "c11", videoId: null },
+  { id: "c11", name: "Pistol Squat (progresión)", category: "CAL", muscle: "Pierna completa", sets: "3", reps: "5-8/lado", description: "Sentadilla a una pierna. Requiere fuerza, balance y flexibilidad.",
+    steps: ["De pie en una pierna, extiende la otra al frente", "Baja lentamente flexionando la pierna de apoyo", "Llega lo más bajo posible manteniendo talón en el suelo", "Empuja para subir"],
+    cues: ["Usar un TRX o pared para asistencia al principio", "Mantener el torso lo más erguido posible"],
+    mistakes: ["El talón se levanta del piso (problema de movilidad de tobillo)", "Caer rápido sin control"],
+    regression: "t14", progression: null, videoId: null },
+  { id: "i1", name: "Plancha frontal (Plank)", category: "ISO", muscle: "Core completo", sets: "3", reps: "45-60s", description: "Cuerpo recto como tabla. Apretar abdomen y glúteos.",
+    steps: ["Apoyar antebrazos y puntillas de pies", "Cuerpo en línea recta de cabeza a talones", "Activar abdomen (umbiligo hacia la columna) y apretar glúteos", "Mantener respiración constante"],
+    cues: ["Si tiemblas, estás haciendo bien — pero la forma es primero", "Empujar el suelo con los codos como si quisieras alejarte"],
+    mistakes: ["Cadera que sube (cuadrangular)", "Cadera que baja (hiperextensión lumbar)"],
+    regression: "w6", progression: "t9", videoId: null },
+  { id: "i2", name: "Plancha lateral (Side Plank)", category: "ISO", muscle: "Oblicuos", sets: "3", reps: "30-45s/lado", description: "Cuerpo de lado en línea recta.",
+    steps: ["Apoyar en un antebrazo con el codo bajo el hombro", "Pies apilados, cuerpo en línea recta lateral", "Elevar la cadera del piso", "Mantener cabeza alineada con la columna"],
+    cues: ["El antebrazo perpendicular al cuerpo, no diagonal", "Imagina que hay una pared al lado tuyo y te pegan a ella"],
+    mistakes: ["Cadera que cae o que sube demasiado", "Rotar el torso hacia el piso"],
+    regression: null, progression: null, videoId: null },
+  { id: "i3", name: "Hollow Body Hold", category: "ISO", muscle: "Core anterior", sets: "3", reps: "30-45s", description: "Boca arriba, levantar hombros y piernas. Espalda baja pegada al piso.",
+    steps: ["Boca arriba, brazos extendidos sobre la cabeza", "Activar el core aplastando la espalda baja contra el piso", "Levantar hombros y piernas del piso simultáneamente", "Mantener la posición sin perder la espalda baja"],
+    cues: ["La espalda baja pegada al piso es lo que valida el ejercicio — sin eso no cuenta", "Empezar con rodillas flexionadas y progresar a piernas rectas"],
+    mistakes: ["Espalda baja arqueada (pierde la tensión abdominal)", "Subir demasiado las piernas (hace más fácil y se pierde el arco del hollow)"],
+    regression: null, progression: "c9", videoId: null },
+  { id: "i4", name: "Superman Hold", category: "ISO", muscle: "Cadena posterior", sets: "3", reps: "30-45s", description: "Boca abajo, levantar brazos y piernas. Complemento del Hollow Body.",
+    steps: ["Boca abajo, brazos extendidos al frente", "Levantar brazos, pecho y piernas del suelo simultáneamente", "Mantener la mirada hacia el suelo (no levantar el cuello)", "Apretar glúteos durante todo el ejercicio"],
+    cues: ["El complemento perfecto del Hollow Body para equilibrar anterior/posterior", "Squeeze de glúteos como si apretaras una moneda"],
+    mistakes: ["Levantar la cabeza exageradamente (comprime cervicales)", "No levantar piernas suficiente (hace el ejercicio demasiado fácil)"],
+    regression: null, progression: null, videoId: null },
+  { id: "i5", name: "Wall Sit", category: "ISO", muscle: "Cuádriceps", sets: "3", reps: "45-60s", description: "Espalda a la pared, muslos paralelos al piso.",
+    steps: ["Espalda pegada a la pared, pies al frente", "Deslizarse hasta que muslos queden paralelos al suelo", "Rodillas a 90°, pies al ancho de hombros", "Mantener"],
+    cues: ["Pies lo suficientemente al frente para que las rodillas no pasen los dedos", "No apoyar manos en los muslos"],
+    mistakes: ["Muslos no paralelos al suelo (muy arriba es fácil, no cuenta)", "Apoyar las manos en los muslos"],
+    regression: null, progression: "i6", videoId: null },
+  { id: "i6", name: "Isométrico de sentadilla baja", category: "ISO", muscle: "Cuádriceps / Movilidad", sets: "3", reps: "30-45s", description: "Sin pared, posición profunda. Fuerza + movilidad.",
+    steps: ["Pies al ancho de hombros, ligeramente hacia afuera", "Bajar a sentadilla profunda con torso erguido", "Talones pegados al piso", "Mantener la posición"],
+    cues: ["Usar los codos para empujar suavemente las rodillas afuera", "Es también un ejercicio de movilidad de cadera"],
+    mistakes: ["Talones que se levantan (falta de movilidad de tobillo — trabajarla aparte)", "Torso muy inclinado hacia adelante"],
+    regression: "i5", progression: null, videoId: null },
+  { id: "i7", name: "Isométrico de lunges", category: "ISO", muscle: "Piernas / Cadera", sets: "3", reps: "30s/lado", description: "Posición de zancada con rodillas a 90°, mantener.",
+    steps: ["Un pie adelante, otro atrás, ambas rodillas a 90°", "Rodilla trasera casi tocando el piso", "Torso erguido, cadera cuadrada", "Mantener sin moverse"],
+    cues: ["La rodilla de atrás apuntando al piso, no al lado", "Apretar el glúteo de la pierna trasera"],
+    mistakes: ["Rodilla delantera que colapsa adentro", "Torso inclinado hacia adelante"],
+    regression: null, progression: "c10", videoId: null },
+  { id: "i8", name: "L-Sit Floor Hold", category: "ISO", muscle: "Core / Hombros", sets: "3", reps: "15-30s", description: "Sentado, levantar cuerpo con piernas extendidas.",
+    steps: ["Sentado, manos al lado de las caderas con dedos hacia adelante", "Empujar el suelo con las manos para levantar el cuerpo", "Extender las piernas al frente manteniendo el ángulo de 90°", "Mantener"],
+    cues: ["Si no puedes extender las piernas, empieza con rodillas dobladas", "Los hombros empujan hacia abajo y alejándose de las orejas"],
+    mistakes: ["Dejar caer los hombros hacia las orejas", "Piernas que caen al suelo antes de tiempo"],
+    regression: null, progression: "c8", videoId: null },
+  { id: "i9", name: "Push-up Hold (abajo)", category: "ISO", muscle: "Pecho / Tríceps / Hombro", sets: "3", reps: "20-30s", description: "Mantener posición más baja de la flexión.",
+    steps: ["En posición de plancha alta", "Bajar hasta la posición más baja de la flexión (pecho a ~5 cm del piso)", "Codos a 45°, no a 90°", "Mantener sin tocar el piso ni subir"],
+    cues: ["Es el punto de mayor tensión de la flexión — ahí es donde duele más", "Respiración constante"],
+    mistakes: ["Codos que vuelan a 90° (estresa las articulaciones)", "Tocar el piso con el pecho (pierde la tensión)"],
+    regression: null, progression: null, videoId: null },
+  { id: "i10", name: "Puente de glúteos isométrico", category: "ISO", muscle: "Glúteos", sets: "3", reps: "30-45s", description: "Boca arriba, subir cadera y apretar glúteos.",
+    steps: ["Boca arriba, rodillas dobladas, pies en el piso", "Elevar la cadera empujando con los pies y apretando glúteos", "Llegar a que torso y muslos formen una línea recta", "Mantener apretando fuerte los glúteos"],
+    cues: ["Imagina que tienes que sostener un vaso de agua en la cadera sin derramarlo", "Empujar con talones, no con toda la planta del pie"],
+    mistakes: ["Cadera que no llega a la altura de la línea torso-muslo", "No apretar glúteos (lo hace todo el lumbar y los isquios)"],
+    regression: null, progression: null, videoId: null },
+  { id: "b1", name: "Face Pulls con banda", category: "BND", muscle: "Deltoides posterior / Rotadores", sets: "3", reps: "12-15", description: "Jalar separando manos y rotando hombros afuera. El mejor preventivo.",
+    steps: ["Anclar la banda a la altura de los ojos", "Jalar la banda hacia la cara, separando las manos al llegar", "Rotar los codos hacia arriba en el punto final", "Volver lento"],
+    cues: ["Los pulgares deberían apuntar hacia atrás al final del movimiento", "El ejercicio preventivo más subestimado del mundo"],
+    mistakes: ["No separar las manos al jalar (convierte en un simple remo)", "Usar demasiada tensión y perder el control de la rotación"],
+    regression: null, progression: null, videoId: null },
+  { id: "b2", name: "Pull-apart con banda", category: "BND", muscle: "Romboides / Trapecios", sets: "3", reps: "15-20", description: "Brazos al frente, separar manos hasta el pecho.",
+    steps: ["Sostener la banda con brazos extendidos al frente", "Separar las manos llevando la banda hacia el pecho", "Apretar escápulas en el punto final", "Volver lento"],
+    cues: ["Mantener los brazos a la altura de los hombros durante todo el recorrido", "La banda toca el pecho en el punto más profundo"],
+    mistakes: ["Bajar los brazos durante el movimiento", "Usar una banda demasiado fuerte que impide el ROM completo"],
+    regression: null, progression: null, videoId: null },
+  { id: "b3", name: "Curl de bíceps con banda", category: "BND", muscle: "Bíceps", sets: "3", reps: "12-15", description: "Pisar banda, curl normal. Tensión creciente arriba.",
+    steps: ["Pisar el centro de la banda con ambos pies", "Agarrar los extremos con palmas mirando arriba", "Flexionar los codos llevando manos hacia los hombros", "Bajar lento y con control"],
+    cues: ["Los codos pegados al cuerpo y quietos durante todo el movimiento", "La tensión de la banda aumenta al subir — es diferente al peso libre"],
+    mistakes: ["Codos que se mueven hacia adelante (activa hombros, no bíceps)", "Bajar sin control (se pierde la fase excéntrica)"],
+    regression: null, progression: null, videoId: null },
+  { id: "b4", name: "Extensión de tríceps overhead", category: "BND", muscle: "Tríceps", sets: "3", reps: "12-15", description: "Pisar banda por detrás, extender codos arriba.",
+    steps: ["Pisar la banda con un pie trasero, sostener el otro extremo con ambas manos sobre la cabeza", "Codos apuntando al techo, manos detrás de la nuca", "Extender los codos llevando las manos arriba", "Bajar lento"],
+    cues: ["El movimiento es SOLO de los codos — hombros quietos", "Trabaja la cabeza larga del tríceps, que solo se activa con el brazo elevado"],
+    mistakes: ["Mover los hombros durante la extensión", "Codos que vuelan hacia afuera"],
+    regression: null, progression: null, videoId: null },
+  { id: "b5", name: "Press de hombro con banda", category: "BND", muscle: "Deltoides anterior", sets: "3", reps: "10-12", description: "Pisar banda, press vertical desde los hombros.",
+    steps: ["Pisar la banda, sostener extremos a la altura de los hombros", "Empujar verticalmente hacia arriba hasta extensión completa", "Bajar lento a la posición inicial"],
+    cues: ["No arquear la espalda baja al empujar — si lo haces, la carga es muy alta", "Exhalar al empujar"],
+    mistakes: ["Arco lumbar excesivo (compensa falta de fuerza con postura)", "Codos demasiado adelante al empujar"],
+    regression: null, progression: null, videoId: null },
+  { id: "b6", name: "Lateral Raises con banda", category: "BND", muscle: "Deltoides lateral", sets: "3", reps: "12-15", description: "Pisar banda, elevar brazos a los lados.",
+    steps: ["Pisar el centro de la banda con los pies", "Brazos al costado con ligera flexión de codos", "Elevar los brazos lateralmente hasta la altura de los hombros", "Bajar lento"],
+    cues: ["El codo ligeramente más alto que la muñeca en la subida", "Imagina que viertes agua de jarras — rotar levemente el pulgar hacia abajo"],
+    mistakes: ["Elevar los brazos por encima de los hombros (trabaja trapecios, no deltoides)", "Usar momentum para subir"],
+    regression: null, progression: null, videoId: null },
+  { id: "b7", name: "Remo con banda", category: "BND", muscle: "Dorsal / Romboides", sets: "3", reps: "12-15", description: "Sentado, piernas extendidas, jalar hacia el pecho.",
+    steps: ["Sentado en el piso, piernas extendidas, banda en los pies", "Torso erguido, ligeramente inclinado hacia adelante", "Jalar la banda hacia el abdomen apretando codos al cuerpo", "Apretar escápulas en el punto final"],
+    cues: ["Imagina que intentas llevar los codos a los bolsillos traseros", "Las escápulas se juntan al final — ese es el trabajo real"],
+    mistakes: ["Balancear el torso para ayudarse con el impulso", "No llegar a la posición de escápulas juntas"],
+    regression: null, progression: "t1", videoId: null },
+  { id: "b8", name: "Chest Press con banda", category: "BND", muscle: "Pecho / Tríceps", sets: "3", reps: "12-15", description: "Banda por la espalda, empujar al frente.",
+    steps: ["Pasar la banda por la espalda a la altura del pecho", "Sostener los extremos a los lados del pecho", "Empujar hacia adelante hasta extensión completa", "Volver lento"],
+    cues: ["Puede hacerse de pie o en banco — de pie trabaja más el core también"],
+    mistakes: ["Dejar que la banda suba por la espalda durante el movimiento"],
+    regression: null, progression: null, videoId: null },
+  { id: "b9", name: "Clamshell con banda", category: "BND", muscle: "Glúteo medio", sets: "3", reps: "15/lado", description: "Acostado de lado, banda en rodillas, abrir como almeja.",
+    steps: ["Acostado de lado, banda sobre las rodillas", "Caderas a 45°, rodillas a 90°", "Abrir la rodilla superior hacia el techo manteniendo los pies juntos", "Cerrar lento y con control"],
+    cues: ["La cadera NO se mueve — solo la rodilla", "Imagina que la rodilla abre como una almeja, por eso el nombre"],
+    mistakes: ["La cadera se rota hacia atrás (hace trampa con los rotadores de cadera)", "ROM muy pequeño sin llegar al punto final"],
+    regression: null, progression: null, videoId: null },
+  { id: "b10", name: "Sentadilla con banda en rodillas", category: "BND", muscle: "Glúteos / Cuádriceps", sets: "3", reps: "12-15", description: "Banda en rodillas, empujar rodillas afuera.",
+    steps: ["Banda de resistencia sobre las rodillas", "Pies al ancho de hombros, ligeramente hacia afuera", "Bajar a sentadilla profunda empujando activamente las rodillas contra la banda", "Subir manteniendo las rodillas en la línea de los pies"],
+    cues: ["La banda es resistencia — tienes que pelear contra ella abriendo las rodillas", "Activa el glúteo medio, que normalmente se duerme"],
+    mistakes: ["No empujar las rodillas afuera (la banda se vuelve decoración)", "Rodillas que colapsan al subir"],
+    regression: null, progression: null, videoId: null },
+  { id: "b11", name: "Woodchop con banda", category: "BND", muscle: "Oblicuos / Core rotacional", sets: "3", reps: "10-12/lado", description: "Movimiento diagonal cruzando el cuerpo.",
+    steps: ["Anclar banda en un punto alto a un lado", "Agarrar la banda con ambas manos extendidas", "Jalar diagonalmente hacia abajo y al lado opuesto en un movimiento de hacha", "Volver lento resistiendo la tensión"],
+    cues: ["El movimiento empieza con la rotación de las caderas, no de los brazos", "Los brazos transmiten la fuerza, el core la genera"],
+    mistakes: ["Mover solo los brazos sin rotar el torso", "Arquear la espalda"],
+    regression: null, progression: null, videoId: null },
+  { id: "t1", name: "TRX Row (Remo)", category: "TRX", muscle: "Espalda / Bíceps", sets: "3", reps: "10-15", description: "Jalar pecho hacia manos. Más horizontal = más difícil.",
+    steps: ["Agarrar las asas del TRX con el cuerpo inclinado hacia atrás", "Más horizontal = más difícil (progresar con el ángulo)", "Jalar el pecho hacia las manos apretando escápulas", "Bajar lento y controlado"],
+    cues: ["El cuerpo debe ser una tabla — core activado todo el tiempo", "Codos pegados al cuerpo, no volando hacia afuera"],
+    mistakes: ["Dejar caer la cadera (se pierde la activación del core)", "No llegar a la posición de escápulas juntas"],
+    regression: "b7", progression: "c1", videoId: null },
+  { id: "t2", name: "TRX Face Pull", category: "TRX", muscle: "Deltoides posterior / Rotadores", sets: "3", reps: "12-15", description: "Jalar hacia la cara separando manos.",
+    steps: ["Agarrar asas del TRX inclinado hacia atrás", "Jalar hacia la cara separando las manos al llegar", "Los codos más arriba que los hombros al final", "Volver lento"],
+    cues: ["Igual que Face Pulls con banda pero con bodyweight — más difícil de controlar", "Pulgares hacia atrás en el punto final"],
+    mistakes: ["No separar las manos al jalar", "Cuerpo que oscila"],
+    regression: "b1", progression: null, videoId: null },
+  { id: "t3", name: "TRX Bicep Curl", category: "TRX", muscle: "Bíceps", sets: "3", reps: "10-12", description: "Palmas arriba, flexionar solo codos hacia la frente.",
+    steps: ["Agarrar asas con palmas hacia arriba, cuerpo inclinado hacia atrás", "Los codos quietos y hacia adelante — solo se flexionan", "Flexionar hasta que las manos lleguen a los lados de la frente", "Bajar lento"],
+    cues: ["Los codos son el eje del movimiento — no se mueven", "Cuanto más inclinado hacia atrás, más difícil"],
+    mistakes: ["Codos que suben durante el movimiento (recluta hombros)", "Usar el torso para ayudar"],
+    regression: "b3", progression: null, videoId: null },
+  { id: "t4", name: "TRX Y-Fly", category: "TRX", muscle: "Trapecio inferior / medio", sets: "3", reps: "10-12", description: "Inclinado, abrir brazos en forma de Y.",
+    steps: ["Agarrar asas inclinado hacia atrás, brazos extendidos", "Abrir los brazos hacia arriba y afuera formando una Y", "Escápulas se deprimen y juntan al llegar al punto alto", "Volver lento resistiendo la gravedad"],
+    cues: ["Los pulgares apuntan al techo en el punto alto", "El trapecio inferior es el gran ignorado — este ejercicio lo trabaja directo"],
+    mistakes: ["Encorvar los hombros al bajar (el trapecio se duerme)", "Codos que se doblan"],
+    regression: null, progression: null, videoId: null },
+  { id: "t5", name: "TRX Push-up", category: "TRX", muscle: "Pecho / Core", sets: "3", reps: "10-15", description: "Pies en asas, manos en piso, flexiones.",
+    steps: ["Insertar los pies en las asas del TRX en posición de plancha", "Manos en el piso ligeramente más anchas que los hombros", "Realizar flexiones manteniendo el cuerpo recto", "El TRX añade inestabilidad que activa más el core"],
+    cues: ["Mucho más difícil que una flexión normal — la inestabilidad duplica la exigencia del core"],
+    mistakes: ["Cadera que cae o sube (el TRX amplifica este error)", "Manos muy anchas que estresa los hombros"],
+    regression: "c6", progression: null, videoId: null },
+  { id: "t6", name: "TRX Chest Press", category: "TRX", muscle: "Pecho / Tríceps", sets: "3", reps: "10-15", description: "De pie, agarrar asas, dejarte caer y empujar.",
+    steps: ["De pie mirando el punto de anclaje, agarrar asas con manos a la altura del pecho", "Inclinarse hacia adelante hasta el ángulo deseado", "Empujar empujando el suelo con los brazos", "El ángulo del cuerpo determina la dificultad"],
+    cues: ["Cuerpo en tabla rígida — core activado todo el tiempo"],
+    mistakes: ["Dejar caer la cadera al bajar", "No controlar la bajada"],
+    regression: "c6", progression: null, videoId: null },
+  { id: "t7", name: "TRX Tricep Extension", category: "TRX", muscle: "Tríceps", sets: "3", reps: "10-12", description: "De frente al anclaje, flexionar codos y extender.",
+    steps: ["De pie mirando el anclaje, agarrar asas con brazos extendidos hacia adelante", "Inclinarse hacia adelante, flexionar solo los codos (como un curl al revés)", "Codos apuntan al techo al final", "Extender de vuelta empujando"],
+    cues: ["Los codos son el eje — los hombros no se mueven", "La cabeza larga del tríceps se estira completamente en este movimiento"],
+    mistakes: ["Bajar con los hombros en lugar de solo los codos", "Codos que se separan"],
+    regression: "b4", progression: null, videoId: null },
+  { id: "t8", name: "TRX Pike Push-up", category: "TRX", muscle: "Hombros", sets: "3", reps: "8-10", description: "Pies en asas, cadera arriba, press vertical.",
+    steps: ["Pies en asas, manos en el piso — posición de plancha", "Elevar la cadera hasta que el cuerpo forme una V invertida", "Desde esa posición, doblar los codos bajando la cabeza hacia el piso", "Empujar de vuelta"],
+    cues: ["La posición de V alta determina el ángulo — más vertical = más hombro", "Excelente puente hacia el handstand push-up"],
+    mistakes: ["No llegar a la posición de V completa", "Cadera que baja durante el movimiento"],
+    regression: "c7", progression: null, videoId: null },
+  { id: "t9", name: "TRX Plank", category: "TRX", muscle: "Core completo", sets: "3", reps: "30-45s", description: "Plancha con pies en asas.",
+    steps: ["Insertar pies en las asas, posición de plancha alta", "Manos debajo de los hombros, cuerpo en línea recta", "El TRX se moverá levemente — activar core para estabilizar", "Mantener"],
+    cues: ["La inestabilidad activa más el core que una plancha normal", "Si es muy difícil, elevar el TRX (menos inclinación)"],
+    mistakes: ["Cadera que sube o baja", "Manos muy adelante o muy atrás de los hombros"],
+    regression: "i1", progression: "t11", videoId: null },
+  { id: "t10", name: "TRX Mountain Climber (lento)", category: "TRX", muscle: "Abdomen / Hip Flexors", sets: "3", reps: "10/lado", description: "Pies en asas, rodilla al pecho lento.",
+    steps: ["Pies en asas, posición de plancha alta", "Llevar una rodilla hacia el pecho en 2 segundos", "Volver a posición inicial en 2 segundos", "Alternar lados"],
+    cues: ["La versión LENTA es mucho más difícil que la versión rápida y cardio", "Mantener las caderas bajas — no dejarlas subir al llevar la rodilla"],
+    mistakes: ["Hacerlo rápido (pierde el foco de core y se vuelve cardio)", "Cadera que sube cuando lleva la rodilla"],
+    regression: "i1", progression: null, videoId: null },
+  { id: "t11", name: "TRX Pike", category: "TRX", muscle: "Abdomen inferior / Hombros", sets: "3", reps: "8-12", description: "Desde plancha, cadera arriba con piernas rectas.",
+    steps: ["Pies en asas, posición de plancha alta", "Con piernas rectas, elevar la cadera hacia el techo formando una V invertida", "Los pies se acercan hacia las manos", "Bajar lento y controlado"],
+    cues: ["El movimiento lo inician los abdominales inferiores jalando la cadera", "Mantener las piernas completamente rectas — las rodillas no se doblan"],
+    mistakes: ["Doblar las rodillas (se pierde la dificultad del movimiento)", "Bajar sin control (la fase excéntrica es la más importante)"],
+    regression: "t9", progression: null, videoId: null },
+  { id: "t12", name: "TRX Squat", category: "TRX", muscle: "Cuádriceps / Glúteos", sets: "3", reps: "12-15", description: "Agarrar asas para asistencia, sentadilla profunda.",
+    steps: ["Agarrar asas con el cuerpo erguido mirando el anclaje", "Bajar a sentadilla profunda usando el TRX para balancearse", "El TRX asiste — no uses demasiada tensión en él", "Subir empujando con los talones"],
+    cues: ["Ideal para aprender sentadilla profunda sin preocuparse por el balance", "Progresar reduciendo la dependencia del TRX hasta no necesitarlo"],
+    mistakes: ["Jalarse con los brazos para subir (el TRX es balance, no fuerza)", "No llegar a la profundidad completa"],
+    regression: null, progression: "c10", videoId: null },
+  { id: "t13", name: "TRX Lunge", category: "TRX", muscle: "Cuádriceps / Glúteos / Estabilizadores", sets: "3", reps: "10/lado", description: "Pie trasero en asa, zancada.",
+    steps: ["Un pie en el asa del TRX detrás del cuerpo", "Dar un paso al frente con la pierna de trabajo", "Bajar en zancada hasta que la rodilla trasera casi toque el piso", "Empujar con el talón delantero"],
+    cues: ["Más exigente para los estabilizadores que la sentadilla búlgara", "El pie en el asa se mueve — activar core para controlarlo"],
+    mistakes: ["Pierna delantera demasiado cerca (rodilla pasa demasiado los dedos)", "Perder el control del asa y caer"],
+    regression: null, progression: "c10", videoId: null },
+  { id: "t14", name: "TRX Single Leg Squat", category: "TRX", muscle: "Pierna completa", sets: "3", reps: "8/lado", description: "Pistol squat asistido.",
+    steps: ["Agarrar asas, pararse en una pierna", "Extender la pierna libre hacia adelante", "Bajar a sentadilla en una pierna usando el TRX para balance", "Subir empujando fuerte con el talón"],
+    cues: ["Es la regresión ideal para aprender el Pistol Squat", "Usar el TRX solo para balance — no jalarse hacia arriba"],
+    mistakes: ["Jalarse con los brazos (se quita el estímulo de la pierna)", "No llegar a la posición paralela o más abajo"],
+    regression: "t12", progression: "c11", videoId: null },
+  { id: "cd1", name: "Trote suave", category: "CARDIO", muscle: "Full Body", sets: "1", reps: "5-10 min", description: "Ritmo conversacional. Ideal para calentar o recuperación activa.",
+    steps: ["Ritmo al que puedes mantener una conversación sin jadear", "Aterrizaje suave en el mediopié, no en el talón", "Brazos a 90°, relajados"], cues: ["Si te quedas sin aliento al hablar, vas demasiado rápido"], mistakes: ["Aterrizaje en el talón con impacto fuerte"] },
+  { id: "cd2", name: "Intervalos 30/30", category: "CARDIO", muscle: "Full Body", sets: "6-10", reps: "30s sprint + 30s trote", description: "Sprint 30 segundos, trote suave 30 segundos.",
+    steps: ["30 segundos de sprint al 90% del máximo esfuerzo", "30 segundos de trote suave como recuperación", "Repetir el ciclo 6-10 veces"], cues: ["El trote de recuperación es parte del entrenamiento — no parar"], mistakes: ["Sprint al 100% desde el primer intervalo (agota demasiado pronto)"] },
+  { id: "cd3", name: "Intervalos 40/20", category: "CARDIO", muscle: "Full Body", sets: "8", reps: "40s sprint + 20s descanso", description: "Más intenso: 40s de carrera rápida con solo 20s de pausa.",
+    steps: ["40 segundos de carrera rápida (85-90% esfuerzo)", "20 segundos de descanso completo", "Repetir 8 veces"], cues: ["Más exigente que 30/30 — construir la base aeróbica antes"], mistakes: ["Empezar con este antes de dominar los 30/30"] },
+  { id: "cd4", name: "Cuestas / Hill Sprints", category: "CARDIO", muscle: "Piernas / Glúteos", sets: "6-8", reps: "15-20s subida + bajar caminando", description: "Buscar una pendiente, subir a sprint, bajar caminando.",
+    steps: ["Buscar una pendiente de 5-15° de inclinación", "Sprint explosivo cuesta arriba 15-20 segundos", "Bajar caminando como recuperación activa", "Repetir 6-8 veces"], cues: ["Inclinarse levemente hacia adelante al subir — la cuesta lo hace natural"], mistakes: ["Bajar corriendo (lesión de rodilla esperando ocurrir)"] },
+  { id: "cd5", name: "Burpees", category: "CARDIO", muscle: "Full Body", sets: "3-5", reps: "10-15", description: "Sentadilla, salto atrás a plancha, flexión, salto adelante, salto arriba.",
+    steps: ["De pie, bajar a sentadilla y apoyar manos en el piso", "Saltar los pies atrás a posición de plancha", "Hacer una flexión completa", "Saltar los pies hacia adelante y saltar verticamente con los brazos arriba"],
+    cues: ["Cada repetición debe ser completa — la flexión y el salto no son opcionales"], mistakes: ["Omitir la flexión", "Saltar los pies sin levantar las manos del piso"] },
+  { id: "cd6", name: "High Knees (rodillas altas)", category: "CARDIO", muscle: "Core / Cardio", sets: "3-4", reps: "30-45s", description: "Correr en el sitio levantando rodillas al pecho.",
+    steps: ["Correr en el lugar levantando cada rodilla a la altura de la cadera o más", "Brazos en movimiento alternado como al correr", "Ritmo rápido y constante"], cues: ["Imagina que hay una cuerda horizontal a la altura de la cadera y tienes que pasarla"], mistakes: ["Inclinarse hacia atrás (pierde la activación del core)"] },
+  { id: "cd7", name: "Mountain Climbers rápidos", category: "CARDIO", muscle: "Core / Cardio", sets: "3-4", reps: "30-45s", description: "En plancha, alternar rodillas al pecho lo más rápido posible.",
+    steps: ["Posición de plancha alta", "Alternar rodillas hacia el pecho lo más rápido posible", "Mantener las caderas bajas durante todo el movimiento"], cues: ["La versión rápida es cardio — la versión lenta (TRX) es fuerza"], mistakes: ["Cadera que sube durante el movimiento"] },
+  { id: "cd8", name: "Jumping Jacks", category: "CARDIO", muscle: "Full Body", sets: "3", reps: "45-60s", description: "Saltos abriendo y cerrando brazos y piernas.",
+    steps: ["De pie, saltar abriendo piernas al ancho de hombros simultáneamente con los brazos abiertos", "Saltar de vuelta juntando piernas y brazos", "Ritmo constante"], cues: ["Aterrizaje suave en mediopié"], mistakes: ["Aterrizar con los pies muy juntos o muy separados"] },
+  { id: "cd9", name: "Salto de cuerda (real o imaginario)", category: "CARDIO", muscle: "Pantorrillas / Cardio", sets: "3-5", reps: "60-90s", description: "Con cuerda o simulando el movimiento.",
+    steps: ["Si es imaginario: simular el movimiento de la cuerda con las muñecas", "Saltos pequeños sobre las puntas de los pies", "Aterrizajes suaves"], cues: ["Los saltos son mínimos — la cuerda apenas pasa bajo los pies"], mistakes: ["Saltos demasiado altos (gasta energía sin aumentar el beneficio)"] },
+  { id: "cd10", name: "Bear Crawl", category: "CARDIO", muscle: "Full Body / Core", sets: "3", reps: "20-30s", description: "Caminar en cuatro puntos con rodillas levantadas.",
+    steps: ["Posición de cuatro puntos con rodillas a ~5 cm del piso", "Mover mano derecha y pie izquierdo simultáneamente", "Avanzar manteniendo la espalda plana y las rodillas bajas"], cues: ["La espalda es una mesa plana — no dejar que suba o baje"], mistakes: ["Rodillas que tocan el suelo", "Cadera que oscila de lado a lado"] },
+  { id: "cd11", name: "Carrera continua", category: "CARDIO", muscle: "Full Body", sets: "1", reps: "15-30 min", description: "Ritmo sostenido, moderado.",
+    steps: ["Ritmo al 65-75% del esfuerzo máximo", "Mantener durante toda la sesión sin parar", "Aterrizaje en mediopié"], cues: ["Zona 2: puedes hablar pero no cantar"], mistakes: ["Ir demasiado rápido y tener que parar"] },
+  { id: "cd12", name: "Fartlek (juego de velocidades)", category: "CARDIO", muscle: "Full Body", sets: "1", reps: "15-25 min", description: "Alternar ritmos libremente: caminar, trotar, sprint, repetir.",
+    steps: ["Comenzar trotando suavemente", "Elegir un punto de referencia y hacer sprint hasta él", "Recuperar trotando o caminando", "Repetir cuando lo desees sin estructura fija"], cues: ["Es el entrenamiento de velocidad más divertido por su libertad"], mistakes: ["Convertirlo en carrera continua (perder la variación de ritmos)"] },
+  { id: "cd13", name: "Skater Jumps", category: "CARDIO", muscle: "Piernas / Glúteos / Balance", sets: "3", reps: "12-15/lado", description: "Saltar lateralmente de una pierna a otra como un patinador.",
+    steps: ["De pie en una pierna", "Saltar lateralmente aterrizando en la pierna opuesta en un solo pie", "Tocar el piso con la mano opuesta al pie de aterrizaje (opcional)", "Mantener el aterrizaje suave y controlado"],
+    cues: ["El balance en el aterrizaje es parte del ejercicio — no apurarse al siguiente salto"], mistakes: ["Aterrizaje ruidoso y sin control (implica impacto excesivo)"] },
+  { id: "cd14", name: "Tabata Bodyweight", category: "CARDIO", muscle: "Full Body", sets: "8", reps: "20s trabajo + 10s descanso", description: "4 minutos: 8 rondas de 20s máximo esfuerzo + 10s descanso.",
+    steps: ["Elegir un ejercicio (burpees, mountain climbers, squat jumps)", "20 segundos de máximo esfuerzo", "10 segundos de descanso completo", "Repetir 8 veces = 4 minutos totales"],
+    cues: ["El último intervalo debe sentirse imposible — si no, estás guardando energía"], mistakes: ["No ir al máximo en cada intervalo"] },
+  { id: "f1", name: "Estiramiento de isquiotibiales", category: "FLEX", muscle: "Isquiotibiales", sets: "1", reps: "20-30s/lado", description: "Pierna en superficie elevada, espalda recta.",
+    steps: ["Pierna en superficie elevada a altura de cadera o más", "Torso erguido, inclinarse hacia adelante desde la cadera (no la espalda)", "Mantener la rodilla extendida o ligeramente flexionada"], cues: ["La inclinación viene de la cadera, no de redondear la espalda"], mistakes: ["Redondear la espalda para llegar más lejos"] },
+  { id: "f2", name: "Estiramiento de cuádriceps", category: "FLEX", muscle: "Cuádriceps", sets: "1", reps: "20-30s/lado", description: "Talón hacia glúteo. Rodillas juntas.",
+    steps: ["De pie en una pierna (o apoyado en pared)", "Llevar el talón hacia el glúteo con la mano", "Mantener rodillas juntas y caderas cuadradas"], cues: ["Si las rodillas se separan se pierde el estiramiento de cuádríceps"], mistakes: ["Separar la rodilla del lado de trabajo hacia atrás"] },
+  { id: "f3", name: "Hip flexor stretch", category: "FLEX", muscle: "Hip Flexors", sets: "1", reps: "20-30s/lado", description: "Lunge bajo con rodilla trasera en piso.",
+    steps: ["Rodilla trasera en el piso, pie delantero a 90°", "Empujar la cadera hacia adelante", "Mantener el torso erguido"], cues: ["Apretar el glúteo de la pierna trasera intensifica el estiramiento"], mistakes: ["Inclinar el torso hacia adelante"] },
+  { id: "f4", name: "Pigeon Pose", category: "FLEX", muscle: "Glúteos / Rotadores", sets: "1", reps: "20-30s/lado", description: "Pierna delantera cruzada, trasera extendida.",
+    steps: ["Desde posición de cuatro puntos, llevar una rodilla hacia adelante y afuera", "La pierna trasera extendida, la delantera cruzada", "Inclinar el torso hacia adelante para intensificar"], cues: ["Ser paciente — este estiramiento libera mucha tensión glútea"], mistakes: ["Apresurarse — necesita tiempo para que el músculo se relaje"] },
+  { id: "f5", name: "Mariposa (Butterfly)", category: "FLEX", muscle: "Aductores", sets: "1", reps: "30s", description: "Sentado, plantas de los pies juntas.",
+    steps: ["Sentado, juntar las plantas de los pies", "Llevar los talones hacia la pelvis", "Inclinar levemente el torso hacia adelante"], cues: ["No presionar las rodillas con las manos — dejarlas caer por su propio peso"], mistakes: ["Presionar las rodillas hacia abajo a la fuerza"] },
+  { id: "f6", name: "Deep Squat Hold", category: "FLEX", muscle: "Cadera / Tobillos", sets: "1", reps: "30-45s", description: "Sentadilla profunda, talones en el piso.",
+    steps: ["Pies ligeramente hacia afuera", "Bajar a sentadilla profunda con talones en el piso", "Usar los codos para abrir las rodillas suavemente"], cues: ["Respirar profundo — la exhalación ayuda a relajar la cadera"], mistakes: ["Talones levantados del suelo"] },
+  { id: "f7", name: "Pecho en marco de puerta", category: "FLEX", muscle: "Pecho / Hombro anterior", sets: "1", reps: "20-30s/lado", description: "Brazo en 90° contra el marco, girar torso.",
+    steps: ["Brazo en 90°, antebrazo apoyado en el marco de la puerta", "Rotar el torso hacia afuera suavemente", "Sentir el estiramiento en el pecho y hombro anterior"], cues: ["Cambiar la altura del brazo para trabajar diferentes porciones del pecho"], mistakes: ["Inclinar el torso hacia adelante en vez de rotarlo"] },
+  { id: "f8", name: "Cross-body shoulder stretch", category: "FLEX", muscle: "Deltoides posterior", sets: "1", reps: "15-20s/lado", description: "Brazo cruzado al pecho.",
+    steps: ["Llevar el brazo extendido cruzando el pecho", "El brazo opuesto lo agarra desde el codo y tira suavemente hacia el pecho"], cues: ["No encoger el hombro del brazo que se estira"], mistakes: ["Doblar el codo del brazo que se estira"] },
+  { id: "f9", name: "Downward Dog", category: "FLEX", muscle: "Isquiotibiales / Hombros / Pantorrillas", sets: "1", reps: "20-30s", description: "V invertida, empujar caderas arriba.",
+    steps: ["Cuatro puntos, empujar caderas hacia arriba y atrás formando una V invertida", "Pies al ancho de caderas, talones intentando llegar al piso", "Cabeza entre los brazos, mirada hacia los pies"], cues: ["Alternar flexionando una rodilla y luego la otra para estirar mejor cada pantorrilla"], mistakes: ["Doblar la espalda en vez de mantenerla recta"] },
+  { id: "f10", name: "Child's Pose", category: "FLEX", muscle: "Espalda / Hombros", sets: "1", reps: "30s", description: "De rodillas, brazos extendidos al frente.",
+    steps: ["De rodillas, sentarse hacia atrás sobre los talones", "Extender los brazos al frente en el piso", "Frente apoyada o cerca del piso", "Respirar profundo y relajar la espalda"],
+    cues: ["Respirar en la postura — cada exhalación permite mayor relajación"], mistakes: ["No llegar a sentarse sobre los talones"] },
+  { id: "f11", name: "Cat-Cow", category: "FLEX", muscle: "Columna", sets: "1", reps: "6-8 reps", description: "Alternar flexión y extensión de la columna.",
+    steps: ["Cuatro puntos, espalda neutral", "Cat: redondear la espalda hacia arriba, cabeza hacia abajo (exhalar)", "Cow: arquear la espalda hacia abajo, cabeza hacia arriba (inhalar)", "Alternar lentamente"],
+    cues: ["El movimiento va vértebra por vértebra, no todo a la vez"], mistakes: ["Hacerlo rápido sin sincronizar con la respiración"] },
+  { id: "f12", name: "Torsión espinal acostado", category: "FLEX", muscle: "Columna / Oblicuos", sets: "1", reps: "20-30s/lado", description: "Rodillas a un lado, hombros pegados al piso.",
+    steps: ["Boca arriba, doblar rodillas", "Llevar ambas rodillas juntas hacia un lado hasta tocar el piso", "El hombro opuesto permanece pegado al suelo", "Mantener y respirar"],
+    cues: ["La torsión viene de la columna vertebral, no de forzar los hombros"], mistakes: ["Levantar el hombro opuesto del suelo"] },
 ];
 
 const EXERCISE_CATEGORIES = {
@@ -1348,6 +1571,7 @@ function BlockCircuit({ block, blockIndex, routineColor, onBlockComplete, bandWe
     return !rt.isTime && lastReps?.[ex.name] ? lastReps[ex.name] : "";
   });
   const [restMsg, setRestMsg] = useState("");
+  const [showDetail, setShowDetail] = useState(false);
 
   // Pre-fill repsLog when exercise changes
   useEffect(() => {
@@ -1629,16 +1853,23 @@ function BlockCircuit({ block, blockIndex, routineColor, onBlockComplete, bandWe
                 border: `1px solid ${routineColor}40`,
                 borderRadius: 14, padding: "14px 16px", marginBottom: 12,
               }}>
-                <div style={{ fontSize: 10, color: T.textMuted, textTransform: "uppercase", letterSpacing: 2, marginBottom: 4 }}>
-                  Ejercicio {currentExIdx + 1} · Ronda {currentRound}
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                  <div>
+                    <div style={{ fontSize: 10, color: T.textMuted, textTransform: "uppercase", letterSpacing: 2, marginBottom: 4 }}>
+                      Ejercicio {currentExIdx + 1} · Ronda {currentRound}
+                    </div>
+                    <h4 style={{
+                      fontFamily: "'Quicksand', sans-serif",
+                      fontSize: 18, color: T.text, margin: 0,
+                      fontWeight: 500, letterSpacing: -0.3,
+                    }}>
+                      {currentEx.name}
+                    </h4>
+                  </div>
+                  {(() => { const fullEx = EXERCISES.find(e => e.name === currentEx.name); return fullEx && (fullEx.steps || fullEx.cues) ? (
+                    <button onClick={() => setShowDetail(true)} style={{ background: T.sky + "20", border: `1px solid ${T.sky}40`, borderRadius: 8, padding: "4px 9px", color: "#4A7785", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>ⓘ</button>
+                  ) : null; })()}
                 </div>
-                <h4 style={{
-                  fontFamily: "'Quicksand', sans-serif",
-                  fontSize: 18, color: T.text, margin: 0,
-                  fontWeight: 500, letterSpacing: -0.3,
-                }}>
-                  {currentEx.name}
-                </h4>
                 <div style={{ display: "flex", gap: 16, marginTop: 10 }}>
                   <div>
                     <div style={{ fontSize: 9, color: T.textMuted, textTransform: "uppercase", letterSpacing: 1 }}>Reps</div>
@@ -1928,6 +2159,7 @@ function BlockCircuit({ block, blockIndex, routineColor, onBlockComplete, bandWe
           )}
         </div>
       )}
+      {showDetail && (() => { const fullEx = EXERCISES.find(e => e.name === currentEx.name); return fullEx ? <ExerciseDetailModal ex={fullEx} onClose={() => setShowDetail(false)} workoutLog={[]} /> : null; })()}
     </div>
   );
 }
@@ -2502,7 +2734,7 @@ function HabitsScreen({ data, onUpdate }) {
 // ============================================
 // DayLog — historial día a día con ejercicios
 // ============================================
-function DayLog({ recentEntries, logByDate, fmtDate, getRoutineName, emptyMsg }) {
+function DayLog({ recentEntries, logByDate, fmtDate, getRoutineName, emptyMsg, onRepeat }) {
   const [expandedDay, setExpandedDay] = useState(null);
 
   return (
@@ -2548,8 +2780,16 @@ function DayLog({ recentEntries, logByDate, fmtDate, getRoutineName, emptyMsg })
             {/* Detalle de ejercicios del día */}
             {isOpen && dayLogs.map((session, si) => (
               <div key={si} style={{ background: T.cardAlt, borderRadius: 12, padding: "12px 14px", marginBottom: 8 }}>
-                <div style={{ fontSize: 10, color: T.textMuted, textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 8, fontWeight: 700 }}>
-                  {session.routineTitle} · {session.timestamp ? new Date(session.timestamp).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" }) : ""}
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+                  <div style={{ fontSize: 10, color: T.textMuted, textTransform: "uppercase", letterSpacing: 1.5, fontWeight: 700 }}>
+                    {session.routineTitle} · {session.timestamp ? new Date(session.timestamp).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" }) : ""}
+                  </div>
+                  {onRepeat && (
+                    <button onClick={() => onRepeat(session)}
+                      style={{ background: T.sage + "20", border: `1px solid ${T.sage}40`, borderRadius: 10, padding: "4px 10px", cursor: "pointer", fontSize: 10, color: T.sageDark, fontWeight: 700, fontFamily: "'Quicksand', sans-serif" }}>
+                      repetir ↻
+                    </button>
+                  )}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                   {session.exercises.map((ex, ei) => {
@@ -2590,7 +2830,7 @@ function DayLog({ recentEntries, logByDate, fmtDate, getRoutineName, emptyMsg })
   );
 }
 
-function ProgressScreen({ data, onReload, onUpdate }) {
+function ProgressScreen({ data, onReload, onUpdate, onRepeatSession }) {
   const weeks = [];
   const dayMs = 86400000;
   const todayD = new Date(today());
@@ -2725,7 +2965,7 @@ function ProgressScreen({ data, onReload, onUpdate }) {
       </div>
 
       {/* Historial reciente con nombres */}
-      <DayLog recentEntries={recentEntries} logByDate={logByDate} fmtDate={fmtDate} getRoutineName={getRoutineName} emptyMsg={emptyProgressMsg[Math.floor(Math.random() * emptyProgressMsg.length)]} />
+      <DayLog recentEntries={recentEntries} logByDate={logByDate} fmtDate={fmtDate} getRoutineName={getRoutineName} emptyMsg={emptyProgressMsg[Math.floor(Math.random() * emptyProgressMsg.length)]} onRepeat={onRepeatSession} />
 
       {/* Medidas corporales */}
       <MeasurementsSection data={data} onUpdate={onUpdate} />
@@ -3108,10 +3348,152 @@ function SubCard({ title, color, children }) {
 // ============================================
 // BIBLIOTECA DE EJERCICIOS
 // ============================================
+// ============================================
+// EXERCISE DETAIL MODAL
+// ============================================
+const getPR = (exerciseName, workoutLog) => {
+  let maxReps = null, maxRepsDate = null;
+  let maxTime = null, maxTimeDate = null;
+  (workoutLog || []).forEach(session => {
+    (session.exercises || []).forEach(e => {
+      if (e.name !== exerciseName) return;
+      if (e.repsActual !== null && e.repsActual !== undefined && e.repsActual !== "") {
+        const n = Number(e.repsActual);
+        if (!isNaN(n) && (maxReps === null || n > maxReps)) { maxReps = n; maxRepsDate = session.date; }
+      }
+      if (e.timeSeconds !== null && e.timeSeconds !== undefined) {
+        const n = Number(e.timeSeconds);
+        if (!isNaN(n) && n > 0 && (maxTime === null || n > maxTime)) { maxTime = n; maxTimeDate = session.date; }
+      }
+    });
+  });
+  if (maxReps !== null) return { value: maxReps, unit: "reps", date: maxRepsDate };
+  if (maxTime !== null) return { value: maxTime, unit: "seg", date: maxTimeDate };
+  return null;
+};
+
+function ExerciseDetailModal({ ex, onClose, workoutLog }) {
+  if (!ex) return null;
+  const cat = CATEGORY_COLORS[ex.category] || DEFAULT_CAT_COLOR;
+  const regressionEx = ex.regression ? EXERCISES.find(e => e.id === ex.regression) : null;
+  const progressionEx = ex.progression ? EXERCISES.find(e => e.id === ex.progression) : null;
+  const [linkedEx, setLinkedEx] = useState(null);
+
+  const showEx = linkedEx || ex;
+  const showCat = CATEGORY_COLORS[showEx.category] || DEFAULT_CAT_COLOR;
+  const showRegression = showEx.regression ? EXERCISES.find(e => e.id === showEx.regression) : null;
+  const showProgression = showEx.progression ? EXERCISES.find(e => e.id === showEx.progression) : null;
+  const pr = getPR(showEx.name, workoutLog);
+
+  const demoUrl = showEx.videoId
+    ? `https://www.youtube.com/watch?v=${showEx.videoId}`
+    : `https://www.youtube.com/results?search_query=${encodeURIComponent(showEx.name + " técnica")}`;
+
+  return (
+    <div style={{ position: "fixed", inset: 0, zIndex: 200, display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
+      <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.5)" }} onClick={onClose} />
+      <div style={{
+        position: "relative", background: T.card, borderRadius: "24px 24px 0 0",
+        maxHeight: "88vh", overflowY: "auto", padding: "24px 22px 40px",
+        WebkitOverflowScrolling: "touch",
+      }}>
+        {/* Handle */}
+        <div style={{ width: 36, height: 4, background: T.border, borderRadius: 2, margin: "0 auto 20px" }} />
+
+        {/* Cabecera */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 6, flexWrap: "wrap" }}>
+              <span style={{ fontSize: 11, color: showCat.text, background: showCat.bg, padding: "3px 10px", borderRadius: 12, fontWeight: 700 }}>{showCat.label}</span>
+              {showEx.muscle && <span style={{ fontSize: 11, color: T.textMuted }}>{showEx.muscle}</span>}
+            </div>
+            <h2 style={{ fontFamily: "'Quicksand', sans-serif", fontSize: 22, color: T.text, margin: 0, fontWeight: 500, lineHeight: 1.2 }}>
+              {showEx.name}
+            </h2>
+            <p style={{ color: T.textMid, fontSize: 13, margin: "8px 0 0", lineHeight: 1.5 }}>{showEx.description}</p>
+            {pr && (
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 8, background: T.gold + "20", border: `1px solid ${T.gold}40`, borderRadius: 10, padding: "4px 10px" }}>
+                <span style={{ fontSize: 10, color: T.gold, fontWeight: 700 }}>RÉCORD</span>
+                <span style={{ fontSize: 13, color: T.textMid, fontWeight: 600 }}>{pr.value} {pr.unit}</span>
+                {pr.date && <span style={{ fontSize: 10, color: T.textMuted }}>· {pr.date.slice(5).replace("-", " ")}</span>}
+              </div>
+            )}
+          </div>
+          <button onClick={onClose} style={{ background: "none", border: "none", color: T.textFaint, fontSize: 22, cursor: "pointer", padding: "0 0 0 12px", lineHeight: 1, flexShrink: 0 }}>×</button>
+        </div>
+
+        {/* Pasos */}
+        {showEx.steps && showEx.steps.length > 0 && (
+          <div style={{ marginBottom: 18 }}>
+            <div style={{ fontSize: 10, color: T.textMuted, textTransform: "uppercase", letterSpacing: 2, marginBottom: 10 }}>Cómo hacerlo</div>
+            {showEx.steps.map((step, i) => (
+              <div key={i} style={{ display: "flex", gap: 12, marginBottom: 8 }}>
+                <div style={{ width: 22, height: 22, borderRadius: "50%", background: T.sage + "30", color: T.sageDark, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, flexShrink: 0, marginTop: 1 }}>{i + 1}</div>
+                <p style={{ color: T.textMid, fontSize: 13, margin: 0, lineHeight: 1.5 }}>{step}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Cues */}
+        {showEx.cues && showEx.cues.length > 0 && (
+          <div style={{ marginBottom: 18, padding: "12px 14px", background: T.sage + "10", borderRadius: 12, borderLeft: `3px solid ${T.sage}` }}>
+            <div style={{ fontSize: 10, color: T.sageDark, textTransform: "uppercase", letterSpacing: 2, marginBottom: 8 }}>Claves</div>
+            {showEx.cues.map((cue, i) => (
+              <p key={i} style={{ color: T.textMid, fontSize: 13, margin: i > 0 ? "6px 0 0" : 0, lineHeight: 1.5, fontStyle: "italic" }}>"{cue}"</p>
+            ))}
+          </div>
+        )}
+
+        {/* Errores comunes */}
+        {showEx.mistakes && showEx.mistakes.length > 0 && (
+          <div style={{ marginBottom: 18 }}>
+            <div style={{ fontSize: 10, color: T.textMuted, textTransform: "uppercase", letterSpacing: 2, marginBottom: 8 }}>Errores comunes</div>
+            {showEx.mistakes.map((m, i) => (
+              <div key={i} style={{ display: "flex", gap: 8, marginBottom: 6 }}>
+                <span style={{ color: T.ruby, fontSize: 12, flexShrink: 0, marginTop: 2 }}>✕</span>
+                <p style={{ color: T.textMid, fontSize: 13, margin: 0, lineHeight: 1.5 }}>{m}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Progresión / Regresión */}
+        {(showRegression || showProgression) && (
+          <div style={{ marginBottom: 18 }}>
+            <div style={{ fontSize: 10, color: T.textMuted, textTransform: "uppercase", letterSpacing: 2, marginBottom: 10 }}>Cadena de progresión</div>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              {showRegression && (
+                <button onClick={() => setLinkedEx(showRegression)}
+                  style={{ background: T.sky + "20", border: `1px solid ${T.sky}40`, borderRadius: 20, padding: "7px 14px", cursor: "pointer", fontSize: 12, color: "#4A7785", fontWeight: 600, fontFamily: "'Quicksand', sans-serif" }}>
+                  ← más fácil: {showRegression.name}
+                </button>
+              )}
+              {showProgression && (
+                <button onClick={() => setLinkedEx(showProgression)}
+                  style={{ background: T.sage + "20", border: `1px solid ${T.sage}40`, borderRadius: 20, padding: "7px 14px", cursor: "pointer", fontSize: 12, color: T.sageDark, fontWeight: 600, fontFamily: "'Quicksand', sans-serif" }}>
+                  más difícil: {showProgression.name} →
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Ver demo */}
+        <a href={demoUrl} target="_blank" rel="noopener"
+          style={{ display: "block", width: "100%", background: T.terra + "15", border: `1px solid ${T.terra}30`, borderRadius: 14, padding: "12px", textAlign: "center", color: "#8F5A3E", fontSize: 13, fontWeight: 600, textDecoration: "none", fontFamily: "'Quicksand', sans-serif" }}>
+          {showEx.videoId ? "▶ ver demo en YouTube" : "▶ buscar técnica en YouTube"}
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function ExerciseLibraryScreen({ data, onUpdate, onOpenCustomRoutine }) {
   const [activeCategory, setActiveCategory] = useState("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedId, setExpandedId] = useState(null);
+  const [detailEx, setDetailEx] = useState(null);
   const [builderOpen, setBuilderOpen] = useState(false);
   const [builderExercises, setBuilderExercises] = useState([]);
   const [savingName, setSavingName] = useState("");
@@ -3433,6 +3815,12 @@ function ExerciseLibraryScreen({ data, onUpdate, onOpenCustomRoutine }) {
                   <h4 style={{ color: T.text, fontSize: 14, margin: 0, fontWeight: 600 }}>{ex.name}</h4>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0, marginTop: 4 }}>
+                  {(ex.steps || ex.cues || ex.mistakes) && (
+                    <button onClick={(e) => { e.stopPropagation(); setDetailEx(ex); }}
+                      style={{ width: 28, height: 28, borderRadius: 8, background: T.sky + "20", border: `1px solid ${T.sky}40`, color: "#4A7785", fontSize: 13, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      ⓘ
+                    </button>
+                  )}
                   <button onClick={(e) => { e.stopPropagation(); toggleBuilder(ex); }}
                     style={{
                       width: 28, height: 28, borderRadius: 8,
@@ -3480,6 +3868,7 @@ function ExerciseLibraryScreen({ data, onUpdate, onOpenCustomRoutine }) {
           </p>
         )}
       </div>
+      {detailEx && <ExerciseDetailModal ex={detailEx} onClose={() => setDetailEx(null)} workoutLog={data.workoutLog} />}
     </div>
   );
 }
@@ -3490,7 +3879,7 @@ function ExerciseLibraryScreen({ data, onUpdate, onOpenCustomRoutine }) {
 function FreeSessionScreen({ data, onBack, onSave }) {
   const [search, setSearch] = useState("");
   const [filterCat, setFilterCat] = useState("ALL");
-  const [sessionItems, setSessionItems] = useState([]);
+  const [sessionItems, setSessionItems] = useState(() => data.freeSessionDraft || []);
   const [saved, setSaved] = useState(false);
 
   const EXERCISE_CATEGORIES_FS = ["ALL", "CAL", "ISO", "BND", "TRX", "CARDIO"];
@@ -3568,6 +3957,7 @@ function FreeSessionScreen({ data, onBack, onSave }) {
     });
     onSave(logEntry, newLastReps);
     setSaved(true);
+    // limpiar borrador
   };
 
   if (saved) {
@@ -3873,7 +4263,20 @@ function FlowApp() {
       {screen === "music" && <MusicScreen data={data} onUpdate={update} />}
       {screen === "meditation" && <MeditationScreen />}
       {screen === "habits" && <HabitsScreen data={data} onUpdate={update} />}
-      {screen === "progress" && <ProgressScreen data={data} onReload={reloadData} onUpdate={update} />}
+      {screen === "progress" && <ProgressScreen data={data} onReload={reloadData} onUpdate={update} onRepeatSession={(session) => {
+        if (session.routineId === "libre") {
+          // Precargar sesión libre con los ejercicios y valores de la sesión anterior
+          const draftItems = session.exercises.map(ex => ({
+            name: ex.name, category: ex.category, repsTarget: ex.repsTarget || ex.reps || "",
+            isTime: ex.timeSeconds !== null && ex.timeSeconds !== undefined,
+            repsActual: ex.repsActual || "", timeSeconds: ex.timeSeconds || null, bandKg: ex.bandKg || "",
+          }));
+          update({ freeSessionDraft: draftItems });
+          setScreen("free-session");
+        } else {
+          openRoutine(session.routineId);
+        }
+      }} />}
       {screen === "free-session" && (
         <FreeSessionScreen
           data={data}
@@ -3881,7 +4284,7 @@ function FlowApp() {
           onSave={(logEntry, newLastReps) => {
             const newData = store.markComplete("libre");
             const logs = [...(newData.workoutLog || []), logEntry];
-            const merged = { ...newData, workoutLog: logs, lastReps: { ...newData.lastReps, ...newLastReps } };
+            const merged = { ...newData, workoutLog: logs, lastReps: { ...newData.lastReps, ...newLastReps }, freeSessionDraft: null };
             store.save(merged);
             setData(merged);
           }}
