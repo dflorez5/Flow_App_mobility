@@ -315,6 +315,125 @@ const ROUTINES = [
     ],
     cooldown: "Child's Pose + respiración profunda"
   },
+  { id: "cardio_engine", glyph: "♡", title: "Cardio Engine", subtitle: "Motor aeróbico",
+    focus: "Cardio / Full Body", duration: "20-25 min", color: T.coral, rotation: "D",
+    description: "El corazón también es un músculo y hoy le toca turno. Mejor al aire libre.",
+    warmup: [
+      { name: "Rotaciones de tobillo", time: "15-20s" },
+      { name: "Rotaciones de cadera", time: "15-20s" },
+      { name: "Jumping Jacks", time: "30s" }
+    ],
+    blocks: [
+      { label: "BLOQUE 1 — Activación", exercises: [
+        { name: "High Knees (rodillas altas)", sets: "3", reps: "30s", rest: "30s", category: "CARDIO", note: "Ritmo rápido, rodillas al pecho." },
+        { name: "Jumping Jacks", sets: "3", reps: "45s", rest: "30s", category: "CARDIO", note: "Ritmo constante." },
+      ]},
+      { label: "BLOQUE 2 — Intervalos", exercises: [
+        { name: "Intervalos 30/30", sets: "8", reps: "30s sprint + 30s trote", rest: "-", category: "CARDIO", note: "El descanso es el trote. No hay escapatoria." },
+        { name: "Skater Jumps", sets: "3", reps: "12-15/lado", rest: "45s", category: "CARDIO", note: "Aterrizar suave, potencia lateral." },
+      ]},
+      { label: "BLOQUE 3 — Finisher", exercises: [
+        { name: "Tabata Bodyweight", sets: "8", reps: "20s burpees + 10s descanso", rest: "-", category: "CARDIO", note: "4 minutos. Elegir burpees y destruirlos." },
+      ]}
+    ],
+    cooldown: "Trote suave 3 min + Estiramiento de isquiotibiales + Estiramiento de cuádriceps"
+  },
+  { id: "grip_arms", glyph: "⌖", title: "Grip & Arms", subtitle: "Brazos y agarre",
+    focus: "Bíceps / Tríceps / Antebrazo", duration: "20-25 min", color: T.gold, rotation: "C",
+    description: "El agarre es el eslabón débil de tus dominadas. Hoy lo convertimos en cadena.",
+    warmup: [
+      { name: "Rotaciones de muñeca", time: "15-20s" },
+      { name: "Círculos de hombros", time: "15-20s" },
+      { name: "Dead Hang", time: "15s" }
+    ],
+    blocks: [
+      { label: "BLOQUE 1 — Agarre", exercises: [
+        { name: "Dead Hang", sets: "3", reps: "30-45s", rest: "45s", category: "CAL", note: "Colgarse y aguantar. Descomprime columna de paso." },
+        { name: "Active Hang", sets: "3", reps: "20-30s", rest: "45s", category: "CAL", note: "Escápulas activas, codos rectos." },
+      ]},
+      { label: "BLOQUE 2 — Bíceps", exercises: [
+        { name: "Dominadas supinas", sets: "3", reps: "6-10", rest: "90s", category: "CAL", note: "Palmas hacia ti, bajar lento." },
+        { name: "TRX Bicep Curl", sets: "3", reps: "10-12", rest: "30s", category: "TRX", note: "Codos fijos, jalar a la frente." },
+        { name: "Curl de bíceps con banda", sets: "3", reps: "12-15", rest: "30s", category: "BND", note: "Tensión máxima arriba." },
+      ]},
+      { label: "BLOQUE 3 — Tríceps", exercises: [
+        { name: "TRX Tricep Extension", sets: "3", reps: "10-12", rest: "30s", category: "TRX", note: "Aislamiento brutal." },
+        { name: "Extensión de tríceps overhead", sets: "3", reps: "12-15", rest: "30s", category: "BND", note: "Cabeza larga del tríceps." },
+        { name: "Push-up Hold (abajo)", sets: "3", reps: "20-30s", rest: "30s", category: "ISO", note: "Cerrar con tensión." },
+      ]}
+    ],
+    cooldown: "Cross-body shoulder + Rotaciones de muñeca + Pecho en marco de puerta"
+  },
+  { id: "posterior_chain", glyph: "⌑", title: "Posterior Chain", subtitle: "Cadena posterior",
+    focus: "Espalda baja / Glúteos / Isquios", duration: "20-25 min", color: T.moss, rotation: "A",
+    description: "El antídoto contra 8 horas de silla. Tu espalda baja te lo va a agradecer en 20 años.",
+    warmup: [
+      { name: "Rotaciones de cadera", time: "15-20s" },
+      { name: "Cat-Cow", time: "6-8 reps" },
+      { name: "Puente de glúteos isométrico", time: "20s" }
+    ],
+    blocks: [
+      { label: "BLOQUE 1 — Activación", exercises: [
+        { name: "Clamshell con banda", sets: "3", reps: "15/lado", rest: "30s", category: "BND", note: "Glúteo medio despierto." },
+        { name: "Puente de glúteos isométrico", sets: "3", reps: "30-45s", rest: "30s", category: "ISO", note: "Apretar arriba como si la vida dependiera." },
+      ]},
+      { label: "BLOQUE 2 — Fuerza", exercises: [
+        { name: "Superman Hold", sets: "3", reps: "30-45s", rest: "30s", category: "ISO", note: "Brazos y piernas arriba, mirada al piso." },
+        { name: "TRX Row", sets: "3", reps: "10-15", rest: "45s", category: "TRX", note: "Espalda media y baja." },
+        { name: "Remo con banda", sets: "3", reps: "12-15", rest: "30s", category: "BND", note: "Jalar al pecho, escápulas juntas." },
+      ]},
+      { label: "BLOQUE 3 — Integración", exercises: [
+        { name: "Face Pulls con banda", sets: "3", reps: "12-15", rest: "30s", category: "BND", note: "Postura de oficina, versión antídoto." },
+        { name: "TRX Y-Fly", sets: "3", reps: "10-12", rest: "30s", category: "TRX", note: "Trapecio inferior, el gran olvidado." },
+      ]}
+    ],
+    cooldown: "Pigeon Pose + Estiramiento de isquiotibiales + Cat-Cow + Child's Pose"
+  },
+  { id: "express_15", glyph: "◬", title: "Express 15", subtitle: "Circuito contra reloj",
+    focus: "Full Body", duration: "15 min", color: T.sky, rotation: "B",
+    description: "Para días sin tiempo pero con culpa. 3 vueltas, descanso solo al final de cada una.",
+    warmup: [
+      { name: "Círculos de hombros", time: "15-20s" },
+      { name: "Rotaciones de cadera", time: "15-20s" },
+      { name: "Jumping Jacks", time: "30s" }
+    ],
+    blocks: [
+      { label: "CIRCUITO — 3 vueltas, sin descanso entre ejercicios", exercises: [
+        { name: "Flexiones clásicas", sets: "3", reps: "12", rest: "-", category: "CAL", note: "Directo al siguiente." },
+        { name: "TRX Squat", sets: "3", reps: "15", rest: "-", category: "TRX", note: "Profundo, sin pausa." },
+        { name: "TRX Row", sets: "3", reps: "12", rest: "-", category: "TRX", note: "Sigue sin parar." },
+        { name: "Plancha frontal", sets: "3", reps: "40s", rest: "60s", category: "ISO", note: "Al terminar: 60s de descanso y vuelta a empezar." },
+      ]},
+      { label: "FINISHER — opcional", exercises: [
+        { name: "Mountain Climbers rápidos", sets: "2", reps: "30s", rest: "30s", category: "CARDIO", note: "Solo si te quedó algo en el tanque." },
+      ]}
+    ],
+    cooldown: "Downward Dog + Child's Pose"
+  },
+  { id: "pull_core", glyph: "⊕", title: "Pull & Core", subtitle: "Tirón + abdomen en combo",
+    focus: "Espalda / Core", duration: "20-25 min", color: T.lilac, rotation: "A",
+    description: "El espejo del Push & Core. La simetría también es una forma de paz interior.",
+    warmup: [
+      { name: "Círculos de hombros", time: "15-20s" },
+      { name: "Rotaciones de muñeca", time: "15-20s" },
+      { name: "Dead Hang", time: "20s" }
+    ],
+    blocks: [
+      { label: "BLOQUE 1 — Pull (Calistenia)", exercises: [
+        { name: "Dominadas pronadas (Pull-ups)", sets: "3", reps: "6-10", rest: "90s", category: "CAL", note: "El rey del tirón." },
+        { name: "TRX Row", sets: "3", reps: "10-15", rest: "45s", category: "TRX", note: "Más horizontal = más difícil." },
+      ]},
+      { label: "BLOQUE 2 — Core (Isométricos)", exercises: [
+        { name: "Hollow Body Hold", sets: "3", reps: "30-45s", rest: "30s", category: "ISO", note: "Espalda baja pegada al piso." },
+        { name: "L-Sit en barra o paralelas", sets: "3", reps: "15-30s", rest: "45s", category: "CAL", note: "Piernas extendidas, orgullo también." },
+      ]},
+      { label: "BLOQUE 3 — Combo", exercises: [
+        { name: "Woodchop con banda", sets: "3", reps: "10-12/lado", rest: "30s", category: "BND", note: "Core rotacional." },
+        { name: "Elevaciones de piernas en barra", sets: "3", reps: "10-15", rest: "45s", category: "CAL", note: "Controlar la bajada, siempre." },
+      ]}
+    ],
+    cooldown: "Dead Hang pasivo 30s + Child's Pose + Torsión espinal acostado"
+  },
 ];
 
 const CATEGORY_COLORS = {
@@ -541,6 +660,106 @@ const motivationalPhrases = [
 const emptyProgressMsg = ["aquí no hay nada. obvio, no has entrenado.", "el historial está en blanco. qué suspenso."];
 
 // ============================================
+// COPY CONTEXTUAL IRÓNICO
+// ============================================
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+const diasSinEntrenar = (completed) => {
+  const keys = Object.keys(completed || {}).sort();
+  if (!keys.length) return 999;
+  const last = new Date(keys[keys.length - 1]);
+  const diff = Math.floor((new Date(today()) - last) / 86400000);
+  return diff;
+};
+
+const calcStreak = (completed) => {
+  const t = today();
+  let streak = 0;
+  let d = new Date(t);
+  while (true) {
+    const key = d.toISOString().slice(0, 10);
+    const entries = completed[key] || [];
+    if (!entries.length) break;
+    streak++;
+    d.setDate(d.getDate() - 1);
+  }
+  return streak;
+};
+
+const absenceMessages = (dias) => {
+  if (dias <= 0) return null;
+  if (dias <= 2) return pick([
+    "ayer descansaste. técnicamente es parte del plan.",
+    "un día libre. el cuerpo repara, la culpa también.",
+  ]);
+  if (dias <= 4) return pick([
+    "tres días. la rutina sigue ahí, esperando como un perro fiel.",
+    "el descanso ya se está convirtiendo en estilo de vida.",
+  ]);
+  if (dias <= 7) return pick([
+    "una semana. tus músculos ya empezaron los trámites de divorcio.",
+    "siete días. la app casi te manda a buscar con la policía.",
+  ]);
+  if (dias <= 13) return "dos semanas. el músculo tiene memoria, pero también orgullo.";
+  return pick([
+    "hola, desconocido. yo soy Flow, tu app de ejercicio. nos conocimos hace tiempo.",
+    "tanto tiempo que ya ni sé qué día tocaba. empecemos de cero. sin juzgar. bueno, juzgando poquito.",
+  ]);
+};
+
+const streakMessages = (racha) => {
+  if (racha === 0) return "racha: cero. todo en orden, sin presión.";
+  if (racha === 1) return "un día. toda racha legendaria empezó así.";
+  if (racha === 2) return "dos días seguidos. esto se está poniendo serio.";
+  if (racha <= 4) return "tres días seguidos. ¿quién eres y qué hiciste con el original?";
+  if (racha <= 6) return "cinco días. esto ya no es motivación, es un trastorno funcional.";
+  if (racha <= 13) return "una semana entera. esto ya es personalidad.";
+  return "dos semanas+. los griegos esculpirían estatuas de ti. los vecinos solo te miran raro.";
+};
+
+const completionMessages = {
+  core1: "completado. reírte va a doler 48 horas. elige bien tus chistes.",
+  core2: "core control terminado. tu estabilidad agradece. tu temblor también existió.",
+  upper_push: "push day listo. los brazos de fideo son temporales. el orgullo, permanente.",
+  pull_day: "pull day completado. la espalda que nadie ve pero todos notan.",
+  piernas: "listo. mañana las escaleras serán tu enemigo personal.",
+  espalda: "espalda fortalecida. la postura de oficina perdió una batalla hoy.",
+  full_body: "full body completo. poco tiempo, mucha culpa saldada.",
+  shoulder_armor: "hombros blindados. ya puedes cargar el mundo. o las bolsas del mercado.",
+  push_core: "push & core listo. dos pájaros, un tiro, cero excusas.",
+  legs_glutes: "piernas y glúteos completados. sentarte mañana será una aventura.",
+  iso_total: "terminaste sin hacer un solo ruido. los vecinos jamás sabrán de tu sufrimiento.",
+  mobility: "recuperación activa completada. tu cuerpo dice gracias. tu ego dice que eso no cuenta.",
+  cardio_engine: "motor aeróbico apagado. el corazón te odia ahora pero te amará a los 70.",
+  grip_arms: "agarre y brazos listos. abrir frascos ya no será tu kriptonita.",
+  posterior_chain: "cadena posterior completada. la silla de oficina perdió hoy.",
+  express_15: "15 minutos. menos que un capítulo de one piece. cero excusas válidas quedan.",
+  pull_core: "pull & core completo. la simetría por fin existe. paz interior.",
+  libre: "registrado. el caos también cuenta como entrenamiento.",
+  _default: "completado. mírate, todo productivo.",
+};
+
+const restMessages = [
+  "descansa. pero no tanto que se te olvide qué seguía.",
+  "30 segundos. ni para revisar instagram alcanza. ni lo intentes.",
+  "respira. el siguiente set no se va a hacer solo, lamentablemente.",
+  "hidrátate. el agua de la pestaña de hábitos también cuenta aquí.",
+];
+
+const seasonalMessages = () => {
+  const now = new Date();
+  const dia = now.getDay();
+  const mes = now.getMonth();
+  const hora = now.getHours();
+  if (dia === 1) return pick(["lunes. el día en que todos prometen. tú al menos abriste la app.", "lunes. estadísticamente el día con más remordimiento. aquí estás."]);
+  if (dia === 5 && hora >= 19) return "¿entrenando un viernes a esta hora? respeto y preocupación en partes iguales.";
+  if (dia === 0) return "domingo de entrenamiento. los demás están en brunch. tú estás aquí. respeto.";
+  if (mes === 11) return "diciembre: natilla, buñuelos y culpa. al menos dos de tres ya tienes.";
+  if (mes === 0) return "enero, mes de propósitos. nos vemos en febrero... ¿o no?";
+  return null;
+};
+
+// ============================================
 // UTILIDADES
 // ============================================
 const today = () => new Date().toISOString().slice(0, 10);
@@ -549,7 +768,39 @@ const dayOfYear = () => {
   const start = new Date(d.getFullYear(), 0, 0);
   return Math.floor((d - start) / 86400000);
 };
-const rotationToday = () => ["A", "B", "C", "D"][dayOfYear() % 4];
+const ROTATION_CYCLE = ["A", "B", "C", "D"];
+
+// Rotación basada en la última rutina del ciclo completada, no en el calendario.
+// Las sesiones libres no mueven la rotación.
+const rotationToday = (data) => {
+  if (!data) return "A";
+  const log = data.workoutLog || [];
+  const allRoutines = [...ROUTINES, ...(data.customRoutines || [])];
+  for (let i = log.length - 1; i >= 0; i--) {
+    const session = log[i];
+    if (session.routineId === "libre") continue;
+    const routine = allRoutines.find(r => r.id === session.routineId);
+    if (routine && routine.rotation) {
+      const idx = ROTATION_CYCLE.indexOf(routine.rotation);
+      return ROTATION_CYCLE[(idx + 1) % 4];
+    }
+  }
+  return "A";
+};
+
+// Qué letra de rotación fue la última completada (para el subtexto)
+const lastRotationDone = (data) => {
+  if (!data) return null;
+  const log = data.workoutLog || [];
+  const allRoutines = [...ROUTINES, ...(data.customRoutines || [])];
+  for (let i = log.length - 1; i >= 0; i--) {
+    const session = log[i];
+    if (session.routineId === "libre") continue;
+    const routine = allRoutines.find(r => r.id === session.routineId);
+    if (routine && routine.rotation) return routine.rotation;
+  }
+  return null;
+};
 
 // ============================================
 // STORAGE — localStorage con export/import
@@ -568,6 +819,7 @@ const defaultState = {
   // Log detallado de cada sesión completada
   // [{ date, routineId, routineTitle, exercises: [{ name, category, sets, reps, repsActual, timeSeconds, bandKg }] }]
   workoutLog: [],
+  freeSessionDraft: null, // borrador de sesión libre en curso
   // Medidas corporales [{ date, peso, cintura, pecho, brazoD, brazoI, musloD, musloI, notas }]
   bodyMeasurements: [],
 };
@@ -809,18 +1061,29 @@ const LeafAccent = ({ top, left, right, bottom, rotate = 0, opacity = 0.08, colo
 // ============================================
 // HOME
 // ============================================
-function HomeScreen({ data, onOpenRoutine, onNav }) {
-  const rot = rotationToday();
+function HomeScreen({ data, onOpenRoutine, onNav, onFreeSession }) {
+  const rot = rotationToday(data);
+  const lastRot = lastRotationDone(data);
+  const rotSubtext = lastRot
+    ? `la última vez hiciste día ${lastRot}. la rotación te esperó. qué considerada.`
+    : "tu primer ciclo. empecemos por el principio.";
   const suggested = ROUTINES.filter(r => r.rotation === rot);
   const doneToday = data.completed[today()] || [];
   const weekCount = Object.keys(data.completed).filter(d => {
     const diff = (new Date(today()) - new Date(d)) / 86400000;
     return diff >= 0 && diff < 7;
   }).length;
+  const streak = calcStreak(data.completed);
+  const dias = diasSinEntrenar(data.completed);
 
-  const headerMsg = doneToday.length > 0
-    ? "ya entrenaste hoy. mírate, todo productivo."
-    : "el día no se va a entrenar solo.";
+  const headerMsg = (() => {
+    if (doneToday.length > 0) return "ya entrenaste hoy. mírate, todo productivo.";
+    const seasonal = seasonalMessages();
+    if (seasonal && Math.random() < 0.25) return seasonal;
+    const absence = absenceMessages(dias);
+    if (absence) return absence;
+    return "el día no se va a entrenar solo.";
+  })();
 
   return (
     <div style={{ padding: "32px 24px 110px", position: "relative", zIndex: 1 }}>
@@ -853,6 +1116,9 @@ function HomeScreen({ data, onOpenRoutine, onNav }) {
             <span style={{ fontFamily: "'Quicksand', sans-serif", fontSize: 46, color: T.forest, fontWeight: 300, lineHeight: 1 }}>
               Día {rot}
             </span>
+            <div style={{ fontSize: 11, color: T.textMuted, marginTop: 4, fontStyle: "italic" }}>
+              {rotSubtext}
+            </div>
           </div>
           <div style={{ display: "flex", gap: 6, marginTop: 10 }}>
             {["A", "B", "C", "D"].map(d => (
@@ -888,6 +1154,16 @@ function HomeScreen({ data, onOpenRoutine, onNav }) {
             );
           })}
         </div>
+
+        {/* Botón sesión libre */}
+        <button onClick={onFreeSession}
+          style={{ width: "100%", background: "none", border: `1px dashed ${T.border}`, borderRadius: 14, padding: "11px 16px", textAlign: "left", cursor: "pointer", display: "flex", alignItems: "center", gap: 12, marginTop: 10 }}>
+          <div style={{ width: 32, height: 32, borderRadius: 10, background: T.teal + "20", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, color: T.teal }}>+</div>
+          <div>
+            <div style={{ fontSize: 13, color: T.textMid, fontWeight: 500 }}>Entrenamiento libre</div>
+            <div style={{ fontSize: 11, color: T.textMuted }}>registra ejercicios sueltos</div>
+          </div>
+        </button>
       </div>
 
       {/* Atajos: Música + Meditación */}
@@ -940,6 +1216,16 @@ function HomeScreen({ data, onOpenRoutine, onNav }) {
             {weekCount}<span style={{ fontSize: 13, color: T.textMuted }}>/7</span>
           </div>
         </button>
+      </div>
+
+      {/* Racha */}
+      <div style={{ padding: "14px 18px", background: streak > 0 ? T.sage + "15" : T.cardAlt, border: `1px solid ${streak > 0 ? T.sage + "40" : T.borderSoft}`, borderRadius: 16, marginBottom: 12, position: "relative", zIndex: 2 }}>
+        <div style={{ fontSize: 10, color: T.textMuted, letterSpacing: 2, textTransform: "uppercase", marginBottom: 4 }}>
+          Racha {streak > 0 ? `· ${streak} día${streak !== 1 ? "s" : ""}` : ""}
+        </div>
+        <p style={{ fontFamily: "'Quicksand', sans-serif", fontStyle: "italic", fontSize: 13, color: T.textMid, margin: 0, lineHeight: 1.5 }}>
+          {streakMessages(streak)}
+        </p>
       </div>
 
       <div style={{ padding: "16px 18px", background: T.cardAlt, border: `1px solid ${T.borderSoft}`, borderRadius: 16, position: "relative", zIndex: 2 }}>
@@ -1061,6 +1347,7 @@ function BlockCircuit({ block, blockIndex, routineColor, onBlockComplete, bandWe
     const rt = parseRepsTime(ex.reps);
     return !rt.isTime && lastReps?.[ex.name] ? lastReps[ex.name] : "";
   });
+  const [restMsg, setRestMsg] = useState("");
 
   // Pre-fill repsLog when exercise changes
   useEffect(() => {
@@ -1157,6 +1444,7 @@ function BlockCircuit({ block, blockIndex, routineColor, onBlockComplete, bandWe
     setTimerMax(currentRest);
     setTimerLeft(currentRest);
     setTimerRunning(true);
+    setRestMsg(restMessages[Math.floor(Math.random() * restMessages.length)]);
   };
 
   // Llamado cuando termina el descanso
@@ -1473,6 +1761,13 @@ function BlockCircuit({ block, blockIndex, routineColor, onBlockComplete, bandWe
                   })()}
                 </div>
 
+                {/* Mensaje de descanso */}
+                {phase === "rest" && restMsg && (
+                  <p style={{ fontSize: 11, color: T.textMuted, fontStyle: "italic", margin: "2px 0 8px", lineHeight: 1.4 }}>
+                    {restMsg}
+                  </p>
+                )}
+
                 {/* Barra de progreso del timer */}
                 {timerMax > 0 && (
                   <div style={{ height: 3, background: T.bgSoft, borderRadius: 3, overflow: "hidden", marginBottom: 12 }}>
@@ -1730,7 +2025,9 @@ function RoutineDetail({ routineId, onBack, onComplete, isComplete, bandWeights,
         style={{ width: "100%", background: isComplete ? T.sage + "25" : T.sageDark, border: "none", borderRadius: 16, padding: "16px",
           color: isComplete ? T.sageDark : T.card, fontSize: 13, fontWeight: 700, letterSpacing: 0.5,
           cursor: isComplete ? "default" : "pointer", marginTop: 20, fontFamily: "'Quicksand', sans-serif" }}>
-        {isComplete ? "✓ hecho (gg)" : "Marcar como hecha"}
+        {isComplete
+          ? `✓ ${completionMessages[routine.id] || completionMessages._default}`
+          : "Marcar como hecha"}
       </button>
     </div>
   );
@@ -2336,6 +2633,7 @@ function ProgressScreen({ data, onReload, onUpdate }) {
   };
 
   const getRoutineName = (id) => {
+    if (id === "libre") return { name: "Sesión libre", glyph: "⊹", color: T.teal };
     const r = ROUTINES.find(r => r.id === id);
     if (r) return { name: r.title, glyph: r.glyph, color: r.color };
     return { name: id, glyph: "★", color: T.sageDark };
@@ -3187,6 +3485,262 @@ function ExerciseLibraryScreen({ data, onUpdate, onOpenCustomRoutine }) {
 }
 
 // ============================================
+// SESIÓN LIBRE
+// ============================================
+function FreeSessionScreen({ data, onBack, onSave }) {
+  const [search, setSearch] = useState("");
+  const [filterCat, setFilterCat] = useState("ALL");
+  const [sessionItems, setSessionItems] = useState([]);
+  const [saved, setSaved] = useState(false);
+
+  const EXERCISE_CATEGORIES_FS = ["ALL", "CAL", "ISO", "BND", "TRX", "CARDIO"];
+
+  // Últimos 6 ejercicios usados en sesiones libres (quick add)
+  const recentFreeExercises = useMemo(() => {
+    const libre = (data.workoutLog || []).filter(s => s.routineId === "libre");
+    const seen = new Map();
+    for (let i = libre.length - 1; i >= 0; i--) {
+      for (const ex of (libre[i].exercises || [])) {
+        if (!seen.has(ex.name)) seen.set(ex.name, ex);
+        if (seen.size >= 6) break;
+      }
+      if (seen.size >= 6) break;
+    }
+    return Array.from(seen.values());
+  }, [data.workoutLog]);
+
+  const filteredExercises = useMemo(() => {
+    return EXERCISES.filter(ex => {
+      if (ex.category === "WARM" || ex.category === "FLEX") return false;
+      if (filterCat !== "ALL" && ex.category !== filterCat) return false;
+      if (search) {
+        const q = search.toLowerCase();
+        return ex.name.toLowerCase().includes(q) || (ex.muscle || "").toLowerCase().includes(q);
+      }
+      return true;
+    });
+  }, [search, filterCat]);
+
+  const addExercise = (ex, prefill = {}) => {
+    setSessionItems(prev => {
+      const existing = prev.find(i => i.name === ex.name);
+      if (existing) return prev;
+      const rt = parseRepsTime(ex.reps);
+      return [...prev, {
+        name: ex.name,
+        category: ex.category,
+        repsTarget: ex.reps,
+        isTime: rt.isTime,
+        repsActual: prefill.repsActual || (data.lastReps?.[ex.name] || ""),
+        timeSeconds: prefill.timeSeconds || (rt.isTime ? rt.seconds : null),
+        bandKg: ex.category === "BND" ? (data.bandWeights?.[ex.name] || "") : null,
+      }];
+    });
+  };
+
+  const removeItem = (name) => setSessionItems(prev => prev.filter(i => i.name !== name));
+
+  const updateItem = (name, field, value) => {
+    setSessionItems(prev => prev.map(i => i.name === name ? { ...i, [field]: value } : i));
+  };
+
+  const handleSave = () => {
+    if (!sessionItems.length) return;
+    const logEntry = {
+      date: today(),
+      timestamp: new Date().toISOString(),
+      routineId: "libre",
+      routineTitle: "Sesión libre",
+      exercises: sessionItems.map((item, idx) => ({
+        name: item.name,
+        category: item.category,
+        round: 1,
+        repsTarget: item.repsTarget,
+        repsActual: item.isTime ? null : (item.repsActual || null),
+        timeSeconds: item.isTime ? (Number(item.timeSeconds) || null) : null,
+        bandKg: item.category === "BND" ? (item.bandKg || null) : null,
+      })),
+    };
+    // Actualizar lastReps
+    const newLastReps = { ...data.lastReps };
+    sessionItems.forEach(item => {
+      if (!item.isTime && item.repsActual) newLastReps[item.name] = item.repsActual;
+    });
+    onSave(logEntry, newLastReps);
+    setSaved(true);
+  };
+
+  if (saved) {
+    return (
+      <div style={{ padding: "40px 24px 110px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "60vh" }}>
+        <div style={{ fontSize: 48, color: T.sage, marginBottom: 16 }}>✓</div>
+        <p style={{ fontFamily: "'Quicksand', sans-serif", fontSize: 18, color: T.text, fontWeight: 500, marginBottom: 8, textAlign: "center" }}>
+          registrado.
+        </p>
+        <p style={{ fontSize: 13, color: T.textMuted, marginBottom: 32, textAlign: "center", fontStyle: "italic" }}>
+          el caos también cuenta como entrenamiento.
+        </p>
+        <button onClick={onBack}
+          style={{ background: T.sageDark, border: "none", borderRadius: 14, padding: "14px 32px", color: T.card, fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "'Quicksand', sans-serif" }}>
+          volver al inicio
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ padding: "16px 24px 110px" }}>
+      <button onClick={onBack}
+        style={{ background: "none", border: "none", color: T.textMuted, fontSize: 13, cursor: "pointer", padding: "8px 0", display: "flex", alignItems: "center", gap: 6 }}>
+        ← volver
+      </button>
+
+      <div style={{ marginTop: 12, marginBottom: 20 }}>
+        <div style={{ fontSize: 10, color: T.textMuted, letterSpacing: 2.5, textTransform: "uppercase", marginBottom: 6 }}>Entrenamiento libre</div>
+        <h1 style={{ fontFamily: "'Quicksand', sans-serif", fontSize: 28, color: T.text, margin: 0, fontWeight: 400, letterSpacing: -0.5 }}>
+          Quick Log
+        </h1>
+        <p style={{ color: T.textMuted, fontSize: 13, margin: "6px 0 0" }}>agrega ejercicios y registra lo que hiciste.</p>
+      </div>
+
+      {/* Quick add: recientes */}
+      {recentFreeExercises.length > 0 && sessionItems.length === 0 && (
+        <div style={{ marginBottom: 20 }}>
+          <div style={{ fontSize: 10, color: T.textMuted, textTransform: "uppercase", letterSpacing: 2, marginBottom: 8 }}>Recientes</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {recentFreeExercises.map(ex => {
+              const cat = CATEGORY_COLORS[ex.category] || DEFAULT_CAT_COLOR;
+              return (
+                <button key={ex.name} onClick={() => addExercise(EXERCISES.find(e => e.name === ex.name) || ex, { repsActual: ex.repsActual })}
+                  style={{ background: cat.bg, border: `1px solid ${cat.text}30`, borderRadius: 20, padding: "6px 14px", cursor: "pointer", fontSize: 12, color: cat.text, fontWeight: 600, fontFamily: "'Quicksand', sans-serif" }}>
+                  {ex.name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Sesión actual */}
+      {sessionItems.length > 0 && (
+        <div style={{ marginBottom: 20 }}>
+          <div style={{ fontSize: 10, color: T.textMuted, textTransform: "uppercase", letterSpacing: 2, marginBottom: 10 }}>Sesión actual · {sessionItems.length} ejercicio{sessionItems.length !== 1 ? "s" : ""}</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            {sessionItems.map(item => {
+              const cat = CATEGORY_COLORS[item.category] || DEFAULT_CAT_COLOR;
+              return (
+                <div key={item.name} style={{ background: T.card, border: `1px solid ${T.border}`, borderRadius: 14, padding: "12px 14px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: 13, fontWeight: 600, color: T.text, lineHeight: 1.3 }}>{item.name}</div>
+                      <span style={{ fontSize: 10, color: cat.text, background: cat.bg, padding: "2px 8px", borderRadius: 10, fontWeight: 700, marginTop: 4, display: "inline-block" }}>{cat.label}</span>
+                    </div>
+                    <button onClick={() => removeItem(item.name)}
+                      style={{ background: "none", border: "none", color: T.textFaint, cursor: "pointer", fontSize: 16, padding: "0 0 0 8px", lineHeight: 1 }}>×</button>
+                  </div>
+                  <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                    {item.isTime ? (
+                      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                        <input type="number" inputMode="numeric" min="1" placeholder="seg"
+                          value={item.timeSeconds || ""}
+                          onChange={e => updateItem(item.name, "timeSeconds", e.target.value)}
+                          style={{ width: 64, background: T.bgSoft, border: `1px solid ${T.border}`, borderRadius: 8, padding: "6px 8px", color: T.text, fontSize: 16, fontWeight: 600, textAlign: "center", outline: "none", fontFamily: "'Quicksand', sans-serif" }} />
+                        <span style={{ fontSize: 12, color: T.textMuted }}>seg</span>
+                      </div>
+                    ) : (
+                      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                        <input type="number" inputMode="numeric" min="0" placeholder="reps"
+                          value={item.repsActual || ""}
+                          onChange={e => updateItem(item.name, "repsActual", e.target.value)}
+                          style={{ width: 64, background: T.bgSoft, border: `1px solid ${T.border}`, borderRadius: 8, padding: "6px 8px", color: T.text, fontSize: 16, fontWeight: 600, textAlign: "center", outline: "none", fontFamily: "'Quicksand', sans-serif" }} />
+                        <span style={{ fontSize: 12, color: T.textMuted }}>reps</span>
+                      </div>
+                    )}
+                    {item.category === "BND" && (
+                      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                        <input type="number" inputMode="decimal" min="0" placeholder="kg"
+                          value={item.bandKg || ""}
+                          onChange={e => updateItem(item.name, "bandKg", e.target.value)}
+                          style={{ width: 52, background: T.bgSoft, border: `1px solid ${T.terra}30`, borderRadius: 8, padding: "6px 8px", color: T.text, fontSize: 14, fontWeight: 600, textAlign: "center", outline: "none", fontFamily: "'Quicksand', sans-serif" }} />
+                        <span style={{ fontSize: 12, color: "#8F5A3E" }}>kg banda</span>
+                      </div>
+                    )}
+                    <div style={{ fontSize: 11, color: T.textFaint, marginLeft: "auto" }}>meta: {item.repsTarget}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <button onClick={handleSave}
+            style={{ width: "100%", background: T.sageDark, border: "none", borderRadius: 14, padding: "14px", color: T.card, fontSize: 13, fontWeight: 700, letterSpacing: 0.5, cursor: "pointer", marginTop: 14, fontFamily: "'Quicksand', sans-serif" }}>
+            Guardar sesión
+          </button>
+        </div>
+      )}
+
+      {/* Buscador + filtros */}
+      <div style={{ marginBottom: 14 }}>
+        <input
+          type="text"
+          placeholder="buscar ejercicio o músculo..."
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+          style={{
+            width: "100%", background: T.card, border: `1px solid ${T.border}`,
+            borderRadius: 12, padding: "12px 14px", color: T.text,
+            fontSize: 14, outline: "none", fontFamily: "'Quicksand', sans-serif",
+            marginBottom: 10,
+          }}
+        />
+        <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 }}>
+          {EXERCISE_CATEGORIES_FS.map(cat => {
+            const cc = cat === "ALL" ? { bg: T.sage + "20", text: T.sageDark, label: "Todos" } : (CATEGORY_COLORS[cat] || DEFAULT_CAT_COLOR);
+            const isActive = filterCat === cat;
+            return (
+              <button key={cat} onClick={() => setFilterCat(cat)}
+                style={{ flexShrink: 0, background: isActive ? cc.text : cc.bg, border: `1px solid ${cc.text}40`, borderRadius: 20, padding: "6px 14px", cursor: "pointer", fontSize: 11, color: isActive ? T.card : cc.text, fontWeight: 700, fontFamily: "'Quicksand', sans-serif" }}>
+                {cat === "ALL" ? "Todos" : (CATEGORY_COLORS[cat]?.label || cat)}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Lista de ejercicios */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        {filteredExercises.map(ex => {
+          const cat = CATEGORY_COLORS[ex.category] || DEFAULT_CAT_COLOR;
+          const isAdded = sessionItems.some(i => i.name === ex.name);
+          return (
+            <button key={ex.id} onClick={() => addExercise(ex)}
+              disabled={isAdded}
+              style={{
+                background: isAdded ? T.sage + "15" : T.card,
+                border: `1px solid ${isAdded ? T.sage + "50" : T.border}`,
+                borderRadius: 12, padding: "12px 14px", textAlign: "left",
+                cursor: isAdded ? "default" : "pointer",
+                display: "flex", alignItems: "center", gap: 12,
+              }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 13, fontWeight: 600, color: isAdded ? T.textMuted : T.text, lineHeight: 1.3 }}>{ex.name}</div>
+                <div style={{ fontSize: 11, color: T.textMuted, marginTop: 2 }}>{ex.muscle} · {ex.reps}</div>
+              </div>
+              <span style={{ fontSize: 10, color: cat.text, background: cat.bg, padding: "3px 9px", borderRadius: 10, fontWeight: 700, flexShrink: 0 }}>{cat.label}</span>
+              <span style={{ fontSize: 14, color: isAdded ? T.sage : T.textFaint }}>{isAdded ? "✓" : "+"}</span>
+            </button>
+          );
+        })}
+        {filteredExercises.length === 0 && (
+          <p style={{ color: T.textMuted, fontSize: 13, fontStyle: "italic", textAlign: "center", padding: "20px 0" }}>
+            ningún ejercicio coincide. intenta con otro término.
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ============================================
 // NAV
 // ============================================
 function BottomNav({ active, onNav }) {
@@ -3307,7 +3861,7 @@ function FlowApp() {
     }}>
       <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-      {screen === "home" && <HomeScreen data={data} onOpenRoutine={openRoutine} onNav={setScreen} />}
+      {screen === "home" && <HomeScreen data={data} onOpenRoutine={openRoutine} onNav={setScreen} onFreeSession={() => setScreen("free-session")} />}
       {screen === "routines" && <RoutinesList onOpen={openRoutine} />}
       {screen === "exercises" && <ExerciseLibraryScreen data={data} onUpdate={update} onOpenCustomRoutine={openCustomRoutine} />}
       {screen === "routine-detail" && (
@@ -3320,8 +3874,21 @@ function FlowApp() {
       {screen === "meditation" && <MeditationScreen />}
       {screen === "habits" && <HabitsScreen data={data} onUpdate={update} />}
       {screen === "progress" && <ProgressScreen data={data} onReload={reloadData} onUpdate={update} />}
+      {screen === "free-session" && (
+        <FreeSessionScreen
+          data={data}
+          onBack={() => setScreen("home")}
+          onSave={(logEntry, newLastReps) => {
+            const newData = store.markComplete("libre");
+            const logs = [...(newData.workoutLog || []), logEntry];
+            const merged = { ...newData, workoutLog: logs, lastReps: { ...newData.lastReps, ...newLastReps } };
+            store.save(merged);
+            setData(merged);
+          }}
+        />
+      )}
 
-      {screen !== "routine-detail" && screen !== "custom-routine-detail" && (
+      {screen !== "routine-detail" && screen !== "custom-routine-detail" && screen !== "free-session" && (
         <BottomNav active={screen} onNav={s => { setScreen(s); setOpenRoutineId(null); setCustomRoutineObj(null); }} />
       )}
     </div>
