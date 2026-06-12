@@ -1078,6 +1078,16 @@ function BlockCircuit({ block, blockIndex, routineColor, onBlockComplete, bandWe
   const [timerRunning, setTimerRunning] = useState(false);
   const [timerMax, setTimerMax] = useState(0); // para calcular %
 
+  // Wake Lock — pantalla encendida mientras el timer corre
+  useEffect(() => {
+    if (!('wakeLock' in navigator)) return;
+    let lock = null;
+    if (timerRunning) {
+      navigator.wakeLock.request('screen').then(l => { lock = l; }).catch(() => {});
+    }
+    return () => { if (lock) lock.release().catch(() => {}); };
+  }, [timerRunning]);
+
   // Countdown
   useEffect(() => {
     if (!timerRunning || timerLeft <= 0) return;
@@ -2192,6 +2202,97 @@ function HabitsScreen({ data, onUpdate }) {
 // ============================================
 // PROGRESO
 // ============================================
+// ============================================
+// DayLog — historial día a día con ejercicios
+// ============================================
+function DayLog({ recentEntries, logByDate, fmtDate, getRoutineName, emptyMsg }) {
+  const [expandedDay, setExpandedDay] = useState(null);
+
+  return (
+    <div style={{ background: T.card, border: `1px solid ${T.border}`, borderRadius: 20, padding: "20px 18px" }}>
+      <div style={{ fontFamily: "'Quicksand', sans-serif", fontSize: 17, color: T.text, fontWeight: 500, marginBottom: 14 }}>
+        reciente
+      </div>
+      {recentEntries.map(([date, ids]) => {
+        const dayLogs = logByDate[date] || [];
+        const isOpen = expandedDay === date;
+        return (
+          <div key={date} style={{ borderBottom: `1px solid ${T.borderSoft}` }}>
+            <div
+              onClick={() => dayLogs.length > 0 && setExpandedDay(isOpen ? null : date)}
+              style={{ padding: "12px 0", cursor: dayLogs.length > 0 ? "pointer" : "default" }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                <div style={{ fontSize: 13, color: T.text, fontWeight: 500 }}>{fmtDate(date)}</div>
+                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                  <span style={{ fontSize: 10, color: T.sageDark, background: T.sage + "20", padding: "3px 10px", borderRadius: 20, fontWeight: 700 }}>
+                    {ids.length} sesión{ids.length !== 1 ? "es" : ""}
+                  </span>
+                  {dayLogs.length > 0 && (
+                    <span style={{ color: T.textFaint, fontSize: 12, transition: "transform 0.2s", display: "inline-block", transform: isOpen ? "rotate(180deg)" : "rotate(0)" }}>▾</span>
+                  )}
+                </div>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                {ids.map((id, i) => {
+                  const r = getRoutineName(id);
+                  return (
+                    <div key={i} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <div style={{ width: 22, height: 22, borderRadius: 6, background: r.color + "20", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontFamily: "serif", color: T.forest, flexShrink: 0 }}>
+                        {r.glyph}
+                      </div>
+                      <span style={{ fontSize: 12, color: T.textMid }}>{r.name}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Detalle de ejercicios del día */}
+            {isOpen && dayLogs.map((session, si) => (
+              <div key={si} style={{ background: T.cardAlt, borderRadius: 12, padding: "12px 14px", marginBottom: 8 }}>
+                <div style={{ fontSize: 10, color: T.textMuted, textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 8, fontWeight: 700 }}>
+                  {session.routineTitle} · {session.timestamp ? new Date(session.timestamp).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" }) : ""}
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                  {session.exercises.map((ex, ei) => {
+                    const cat = CATEGORY_COLORS[ex.category] || DEFAULT_CAT_COLOR;
+                    return (
+                      <div key={ei} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "5px 0", borderBottom: ei < session.exercises.length - 1 ? `1px solid ${T.borderSoft}` : "none" }}>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <span style={{ fontSize: 11, color: T.text }}>{ex.name}</span>
+                          {ex.round > 1 && <span style={{ fontSize: 9, color: T.textDim, marginLeft: 4 }}>r{ex.round}</span>}
+                        </div>
+                        <div style={{ display: "flex", gap: 6, alignItems: "center", flexShrink: 0 }}>
+                          <span style={{ fontSize: 9, color: cat.text, background: cat.bg, padding: "2px 6px", borderRadius: 6, fontWeight: 700 }}>{cat.label}</span>
+                          {ex.repsActual && (
+                            <span style={{ fontSize: 11, color: T.sageDark, fontWeight: 700 }}>{ex.repsActual} reps</span>
+                          )}
+                          {ex.timeSeconds && (
+                            <span style={{ fontSize: 11, color: T.sky, fontWeight: 700 }}>{ex.timeSeconds}s</span>
+                          )}
+                          {ex.bandKg && (
+                            <span style={{ fontSize: 10, color: T.terra }}>{ex.bandKg}kg</span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        );
+      })}
+      {recentEntries.length === 0 && (
+        <p style={{ color: T.textMuted, fontSize: 12, margin: 0, fontStyle: "italic", textAlign: "center", padding: "20px 0" }}>
+          {emptyMsg}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function ProgressScreen({ data, onReload, onUpdate }) {
   const weeks = [];
   const dayMs = 86400000;
@@ -2247,6 +2348,13 @@ function ProgressScreen({ data, onReload, onUpdate }) {
     .filter(([_, ids]) => ids.length > 0)
     .sort((a, b) => b[0].localeCompare(a[0]))
     .slice(0, 10);
+
+  // Agrupar workoutLog por fecha para mostrar ejercicios
+  const logByDate = {};
+  (data.workoutLog || []).forEach(log => {
+    if (!logByDate[log.date]) logByDate[log.date] = [];
+    logByDate[log.date].push(log);
+  });
 
   return (
     <div style={{ padding: "32px 24px 110px", position: "relative", zIndex: 1 }}>
@@ -2319,39 +2427,7 @@ function ProgressScreen({ data, onReload, onUpdate }) {
       </div>
 
       {/* Historial reciente con nombres */}
-      <div style={{ background: T.card, border: `1px solid ${T.border}`, borderRadius: 20, padding: "20px 18px" }}>
-        <div style={{ fontFamily: "'Quicksand', sans-serif", fontSize: 17, color: T.text, fontWeight: 500, marginBottom: 14 }}>
-          reciente
-        </div>
-        {recentEntries.map(([date, ids]) => (
-          <div key={date} style={{ padding: "12px 0", borderBottom: `1px solid ${T.borderSoft}` }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-              <div style={{ fontSize: 13, color: T.text, fontWeight: 500 }}>{fmtDate(date)}</div>
-              <span style={{ fontSize: 10, color: T.sageDark, background: T.sage + "20", padding: "3px 10px", borderRadius: 20, fontWeight: 700 }}>
-                {ids.length} sesión{ids.length !== 1 ? "es" : ""}
-              </span>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              {ids.map((id, i) => {
-                const r = getRoutineName(id);
-                return (
-                  <div key={i} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <div style={{ width: 22, height: 22, borderRadius: 6, background: r.color + "20", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontFamily: "serif", color: T.forest, flexShrink: 0 }}>
-                      {r.glyph}
-                    </div>
-                    <span style={{ fontSize: 12, color: T.textMid }}>{r.name}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-        {recentEntries.length === 0 && (
-          <p style={{ color: T.textMuted, fontSize: 12, margin: 0, fontStyle: "italic", textAlign: "center", padding: "20px 0" }}>
-            {emptyProgressMsg[Math.floor(Math.random() * emptyProgressMsg.length)]}
-          </p>
-        )}
-      </div>
+      <DayLog recentEntries={recentEntries} logByDate={logByDate} fmtDate={fmtDate} getRoutineName={getRoutineName} emptyMsg={emptyProgressMsg[Math.floor(Math.random() * emptyProgressMsg.length)]} />
 
       {/* Medidas corporales */}
       <MeasurementsSection data={data} onUpdate={onUpdate} />
